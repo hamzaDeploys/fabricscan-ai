@@ -11,6 +11,7 @@ differs between the two models.
 | **Live demo** | **https://fabricscan-ai.vercel.app/part-b/** (both models run in the browser; "Part B" tab in the navbar) |
 | **Report** | [docs/REPORT.md](docs/REPORT.md) |
 | **Presentation** | [docs/Part_B_RNN_vs_LSTM_Presentation.pptx](docs/Part_B_RNN_vs_LSTM_Presentation.pptx) (14 slides, voice-over in the speaker notes and in [docs/VOICEOVER_SCRIPT.md](docs/VOICEOVER_SCRIPT.md)) |
+| **Video** | Plays in a popup on the [Part B page](https://fabricscan-ai.vercel.app/part-b/#links) ("YouTube" buttons), or the file: [`part-b-presentation.mp4`](../web/public/video/part-b-presentation.mp4) (10 min) |
 | **Dataset** | [data/](data/) (cleaned train / val / test CSV) · original: [Kaggle, CC0](https://www.kaggle.com/datasets/nicapotato/womens-ecommerce-clothing-reviews) |
 | **Weights** | [weights/](weights/): `rnn.onnx`, `lstm.onnx`, `rnn.keras`, `lstm.keras`, `vocab.json` |
 | **Metrics** | [results/metrics.json](results/metrics.json) · figures in [results/figures/](results/figures/) |

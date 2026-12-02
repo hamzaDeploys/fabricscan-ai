@@ -21,7 +21,7 @@ export const PART_B = {
    * Put the MP4 at web/public/video/part-b-presentation.mp4 and set this to "/video/part-b-presentation.mp4".
    * While it is empty the buttons show "Coming soon" (or open youtubeUrl, if that is set).
    */
-  videoFile: "",
+  videoFile: "/video/part-b-presentation.mp4",
   linkedinPostUrl: "",
   datasetUrl: "https://www.kaggle.com/datasets/nicapotato/womens-ecommerce-clothing-reviews",
   dataFolderUrl: `${REPO}/tree/main/part_b/data`,
