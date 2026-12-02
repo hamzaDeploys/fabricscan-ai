@@ -10,8 +10,8 @@ function ModelCard({ m, win }: { m: ModelResult; win: boolean }) {
   const stats: [string, string][] = [
     ["Test accuracy", pct(m.test.accuracy)],
     ["Macro F1", pct(m.test.macro_f1)],
+    ["Short texts (macro F1)", m.test_titles ? pct(m.test_titles.macro_f1) : "–"],
     ["Parameters", compact(m.params)],
-    ["Recurrent layer", compact(m.recurrent_params)],
     ["Training", `${m.epochs_run} ep · ${Math.round(m.train_seconds)} s`],
     ["Inference (CPU)", fmtMs(m.latency_ms_per_review)],
   ];
@@ -73,6 +73,13 @@ export function Results() {
           The {MODEL_NAME[c.winner]} wins by {(c.macro_f1_gain * 100).toFixed(1)} points of macro F1 and {(c.accuracy_gain * 100).toFixed(1)} points of
           accuracy. The gap is largest on long reviews ({pct(longL)} vs {pct(longR)} macro F1 for 80+ words), where the Simple RNN has to carry
           information across many steps and its gradients fade.
+          {rnn.test_titles && lstm.test_titles && (
+            <>
+              {" "}
+              On very short texts (the review titles alone, about 3 words) there is little to remember and the two are close: {pct(rnn.test_titles.macro_f1)}{" "}
+              (Simple RNN) vs {pct(lstm.test_titles.macro_f1)} (LSTM).
+            </>
+          )}
         </SectionHeader>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-2">

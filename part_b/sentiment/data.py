@@ -3,13 +3,19 @@
 from __future__ import annotations
 
 import csv
+import html
 import random
 from collections import defaultdict
 from pathlib import Path
 
 from .config import CLASS_NAMES, RATING_TO_LABEL, SEED, SPLIT_RATIOS, SPLITS
 
-FIELDS = ("id", "rating", "label", "text")
+FIELDS = ("id", "rating", "label", "title", "text")
+
+
+def clean(s: str) -> str:
+    """Undo HTML escaping left in the source file (some texts contain "&amp;#39;" for an apostrophe), squeeze spaces."""
+    return " ".join(html.unescape(html.unescape(s or "")).split())
 
 
 def review_text(title: str, body: str) -> str:
@@ -23,16 +29,23 @@ def load_raw(path: Path) -> list[dict]:
     rows, seen = [], set()
     with open(path, encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
-            body = (row.get("Review Text") or "").strip()
+            body = clean(row.get("Review Text") or "")
             if not body:
                 continue
-            text = " ".join(review_text(row.get("Title") or "", body).split())
+            title = clean(row.get("Title") or "")
+            text = review_text(title, body)
             if text in seen:
                 continue
             seen.add(text)
             rating = int(row["Rating"])
-            rows.append({"id": int(row[""]), "rating": rating, "label": RATING_TO_LABEL[rating], "text": text})
+            rows.append({"id": int(row[""]), "rating": rating, "label": RATING_TO_LABEL[rating], "title": title,
+                         "text": text})
     return rows
+
+
+def title_rows(rows: list[dict]) -> list[dict]:
+    """The review titles on their own ("Love it!", "Disappointed"): short texts with the same label as the review."""
+    return [{**r, "text": r["title"]} for r in rows if r["title"]]
 
 
 def stratified_split(rows: list[dict], ratios: dict[str, float] = SPLIT_RATIOS, seed: int = SEED) -> dict[str, list[dict]]:

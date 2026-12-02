@@ -1,7 +1,7 @@
 """The two models. They are identical except for the recurrent layer, so the comparison is fair:
 
     tokens [batch, 128] int32
-      -> Embedding(vocab, 64)
+      -> Embedding(vocab, 64, mask_zero)  (padding id 0 is masked: the recurrent layer skips those steps)
       -> SimpleRNN(64)  or  LSTM(64)      (only the final hidden state is used)
       -> Dropout(0.3)
       -> Dense(3, softmax)                -> probs [batch, 3]  (negative, neutral, positive)
@@ -25,7 +25,9 @@ def build_model(kind: str, vocab_size: int, max_len: int = MAX_LEN, embed_dim: i
         raise ValueError(f"unknown model kind {kind!r}")
     recurrent = layers.SimpleRNN if kind == "rnn" else layers.LSTM
     tokens = keras.Input((max_len,), dtype="int32", name="tokens")
-    x = layers.Embedding(vocab_size, embed_dim, name="embedding")(tokens)
+    # Without the mask a one-word review would be read as 127 padding steps + 1 word, and the padding would fill
+    # the memory (measured: "Good" came out Negative). With it, every review is read only as its own words.
+    x = layers.Embedding(vocab_size, embed_dim, mask_zero=True, name="embedding")(tokens)
     x = recurrent(units, name=kind)(x)
     x = layers.Dropout(dropout, name="dropout")(x)
     probs = layers.Dense(NUM_CLASSES, activation="softmax", name="probs")(x)

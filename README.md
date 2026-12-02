@@ -19,8 +19,8 @@ leaves the device.
 Deep Learning semester project · **Hamza** · Superior University, Gold Campus · Instructor: **Dr. Munir Ahmed**
 
 > **Project Part B (Assignment 3): Simple RNN vs LSTM.** Both networks classify clothing reviews as Positive,
-> Neutral or Negative. They are trained on the same 22,636 reviews and compared (LSTM: macro F1 0.593, accuracy 75.1 %;
-> Simple RNN: 0.547, 73.3 %). Everything is in [`part_b/`](part_b/) ([README](part_b/README.md),
+> Neutral or Negative. They are trained on the same 22,636 reviews and compared (LSTM: macro F1 0.606, accuracy 79.5 %;
+> Simple RNN: 0.544, 78.5 %). Everything is in [`part_b/`](part_b/) ([README](part_b/README.md),
 > [report](part_b/docs/REPORT.md)). Live demo: **https://fabricscan-ai.vercel.app/part-b/** (the "Part B" tab in
 > the navbar).
 

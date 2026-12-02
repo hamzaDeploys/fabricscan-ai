@@ -3,7 +3,7 @@
     python part_b/predict.py "Love this top, the fabric is so soft!"           # LSTM (default)
     python part_b/predict.py "Ripped after one wash." --model rnn
     python part_b/predict.py --file reviews.txt                                 # one review per line
-    python part_b/predict.py --eval                                             # both models on data/test.csv
+    python part_b/predict.py --eval                     # both models on data/test.csv (reviews, and titles alone)
 
 Needs only numpy and onnxruntime. Files used: part_b/weights/{vocab.json, rnn.onnx, lstm.onnx}.
 Model input: "tokens" int32 [batch, 128] (see sentiment/text.py); output: "probs" float32 [batch, 3].
@@ -22,7 +22,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from sentiment.config import CLASS_NAMES, DATA_DIR, DISPLAY_NAMES, MODEL_NAMES, WEIGHTS_DIR  # noqa: E402
-from sentiment.data import label_ids, read_split  # noqa: E402
+from sentiment.data import label_ids, read_split, title_rows  # noqa: E402
 from sentiment.evaluation import summarize  # noqa: E402
 from sentiment.text import Encoder, tokenize  # noqa: E402
 
@@ -49,15 +49,19 @@ def main(argv: list[str] | None = None) -> int:
     enc = Encoder.load(args.weights / "vocab.json")
 
     if args.eval:
-        rows = read_split(DATA_DIR / "test.csv")
-        y = label_ids(rows)
-        words = np.array([len(tokenize(r["text"])) for r in rows])
+        reviews = read_split(DATA_DIR / "test.csv")
+        sets = {"reviews": reviews, "titles": title_rows(reviews)}  # titles = short-text test
         report = {}
         for kind in ("rnn", "lstm"):
-            s = summarize(y, predict(load(kind, args.weights), enc, [r["text"] for r in rows]).argmax(1), words)
-            report[kind] = {"accuracy": round(s["accuracy"], 4), "macro_f1": round(s["macro_f1"], 4)}
-            print(f"{MODEL_NAMES[kind]:<11} test accuracy {s['accuracy']:.4f}   macro F1 {s['macro_f1']:.4f}"
-                  f"   (n = {len(rows)})")
+            session = load(kind, args.weights)
+            report[kind] = {}
+            for name, rows in sets.items():
+                y = label_ids(rows)
+                words = np.array([len(tokenize(r["text"])) for r in rows])
+                s = summarize(y, predict(session, enc, [r["text"] for r in rows]).argmax(1), words)
+                report[kind][name] = {"accuracy": round(s["accuracy"], 4), "macro_f1": round(s["macro_f1"], 4)}
+                print(f"{MODEL_NAMES[kind]:<11} test {name:<8} accuracy {s['accuracy']:.4f}   macro F1 "
+                      f"{s['macro_f1']:.4f}   (n = {len(rows)})")
         print(json.dumps(report))
         return 0
 

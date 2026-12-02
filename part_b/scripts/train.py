@@ -31,7 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np  # noqa: E402
 
 from sentiment import config  # noqa: E402
-from sentiment.data import label_ids, read_split  # noqa: E402
+from sentiment.data import label_ids, read_split, title_rows  # noqa: E402
 from sentiment.evaluation import macro_f1, summarize  # noqa: E402
 from sentiment.text import Encoder, build_vocab, tokenize  # noqa: E402
 
@@ -40,6 +40,8 @@ PARITY_TEXTS = [
     "The material is cheap and it ripped after one wash. Returning it.",
     "It's okay. The color is nice but the sizing runs a bit large.",
     "Don’t buy this — the zipper broke on day 2 :(",
+    "Good",
+    "Not bad",
     "",
 ]
 
@@ -279,12 +281,23 @@ def main(argv: list[str] | None = None) -> int:
     enc = Encoder(build_vocab(r["text"] for r in splits["train"]))
     config.WEIGHTS_DIR.mkdir(parents=True, exist_ok=True)
     enc.save(config.WEIGHTS_DIR / "vocab.json")
-    data = {s: (enc.encode_many(r["text"] for r in rows), label_ids(rows)) for s, rows in splits.items()}
+    # Training and validation also contain every review's title as a separate short example, so the models learn
+    # short texts too ("Love it!", "Runs small"). The main test set stays the full reviews; the test titles are
+    # reported separately as a short-text test.
+    def encode(rows: list[dict]):
+        return enc.encode_many(r["text"] for r in rows), label_ids(rows)
+
+    data = {"train": encode(splits["train"] + title_rows(splits["train"])),
+            "val": encode(splits["val"] + title_rows(splits["val"])),
+            "test": encode(splits["test"])}
+    test_titles = title_rows(splits["test"])
+    x_tt, y_tt = encode(test_titles)
+    words_tt = np.array([len(tokenize(r["text"])) for r in test_titles])
     x_te, y_te = data["test"]
     words_te = np.array([len(tokenize(r["text"])) for r in splits["test"]])
     oov = float(np.mean([t == config.OOV_ID for row in x_te for t in row if t != config.PAD_ID]))
-    print(f"vocab {enc.vocab_size} ids, train {len(data['train'][1])}, val {len(data['val'][1])}, "
-          f"test {len(y_te)}, test OOV rate {oov:.3%}")
+    print(f"vocab {enc.vocab_size} ids, train {len(data['train'][1])} (reviews + titles), "
+          f"val {len(data['val'][1])}, test {len(y_te)} reviews + {len(y_tt)} titles, test OOV rate {oov:.3%}")
 
     metrics = {
         "created": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -294,7 +307,10 @@ def main(argv: list[str] | None = None) -> int:
                      "dropout": 0.3, "optimizer": "Adam", "learning_rate": args.lr, "clipnorm": 1.0,
                      "batch_size": args.batch_size, "max_epochs": args.epochs, "patience": args.patience,
                      "early_stopping": "best validation macro F1", "class_weights": class_weights(data["train"][1]),
-                     "seed": args.seed, "test_oov_rate": oov},
+                     "seed": args.seed, "test_oov_rate": oov, "mask_padding": True,
+                     "train_examples": {"reviews": len(splits["train"]), "titles": len(title_rows(splits["train"]))},
+                     "val_examples": {"reviews": len(splits["val"]), "titles": len(title_rows(splits["val"]))},
+                     "test_titles": len(test_titles)},
         "models": {},
     }
     preds, probs = {}, {}
@@ -307,15 +323,22 @@ def main(argv: list[str] | None = None) -> int:
         session = onnx_session(onnx_path)
         p_onnx = onnx_probs(session, x_te)
         p_keras = model.predict(x_te, batch_size=512, verbose=0)
-        info["onnx_check"] = {"max_abs_diff": float(np.abs(p_onnx - p_keras).max()),
-                              "argmax_agreement": float((p_onnx.argmax(1) == p_keras.argmax(1)).mean())}
+        pt_onnx = onnx_probs(session, x_tt)
+        pt_keras = model.predict(x_tt, batch_size=512, verbose=0)
+        info["onnx_check"] = {
+            "max_abs_diff": float(max(np.abs(p_onnx - p_keras).max(), np.abs(pt_onnx - pt_keras).max())),
+            "argmax_agreement": float(np.concatenate([p_onnx.argmax(1) == p_keras.argmax(1),
+                                                      pt_onnx.argmax(1) == pt_keras.argmax(1)]).mean())}
         info["latency_ms_per_review"] = latency_ms(session, x_te)
         info["onnx_kb"] = round(onnx_path.stat().st_size / 1024, 1)
         info["test"] = summarize(y_te, p_onnx.argmax(1), words_te)
+        info["test_titles"] = summarize(y_tt, pt_onnx.argmax(1), words_tt)
         preds[kind], probs[kind] = p_onnx.argmax(1), p_onnx
         metrics["models"][kind] = info
         t = info["test"]
-        print(f"  {info['name']}: test acc {t['accuracy']:.4f}  macro F1 {t['macro_f1']:.4f}  "
+        tt = info["test_titles"]
+        print(f"  {info['name']}: test acc {t['accuracy']:.4f}  macro F1 {t['macro_f1']:.4f}  | titles acc "
+              f"{tt['accuracy']:.4f}  macro F1 {tt['macro_f1']:.4f}  "
               f"onnx diff {info['onnx_check']['max_abs_diff']:.2e}  {info['latency_ms_per_review']} ms/review")
 
     if set(metrics["models"]) == {"rnn", "lstm"}:

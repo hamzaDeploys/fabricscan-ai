@@ -34,6 +34,8 @@ export interface ModelResult {
   latency_ms_per_review: number;
   onnx_kb: number;
   test: TestResult;
+  /** the test reviews' titles alone: a short-text test */
+  test_titles?: TestResult;
 }
 
 export interface SplitCounts {

@@ -3,7 +3,7 @@
 import numpy as np
 
 from sentiment.config import CLASS_NAMES, DATA_DIR, MAX_LEN, OOV_ID, PAD_ID, RATING_TO_LABEL, WEIGHTS_DIR
-from sentiment.data import read_split, review_text, stratified_split
+from sentiment.data import clean, read_split, review_text, stratified_split, title_rows
 from sentiment.evaluation import confusion, summarize
 from sentiment.text import Encoder, build_vocab, tokenize
 
@@ -29,6 +29,19 @@ def test_rating_mapping_covers_all_stars():
     assert [RATING_TO_LABEL[r] for r in range(1, 6)] == ["negative", "negative", "neutral", "positive", "positive"]
     assert review_text("Great", " Soft fabric ") == "Great. Soft fabric"
     assert review_text("", "Soft") == "Soft"
+
+
+def test_clean_undoes_double_html_escaping_and_titles_become_short_examples():
+    assert clean("i&amp;#39;m  wearing\nit") == "i'm wearing it"
+    rows = [{"id": 1, "label": "positive", "title": "Love it", "text": "Love it. Great"},
+            {"id": 2, "label": "neutral", "title": "", "text": "Okay"}]
+    assert title_rows(rows) == [{"id": 1, "label": "positive", "title": "Love it", "text": "Love it"}]
+
+
+def test_committed_splits_have_almost_no_html_codes():
+    # clean() decodes twice; 7 of 22,636 texts were escaped more than twice in the source and keep a code.
+    rows = [r for s in ("train", "val", "test") for r in read_split(DATA_DIR / f"{s}.csv")]
+    assert sum("&amp;" in r["text"] or "&#" in r["text"] for r in rows) <= 7
 
 
 def test_stratified_split_is_disjoint_and_keeps_proportions():
