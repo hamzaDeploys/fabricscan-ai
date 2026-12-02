@@ -28,3 +28,14 @@ test("Part B: classify a review with both models", async ({ page }, testInfo) =>
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByTestId("tab-part-a").first()).toHaveAttribute("aria-current", "page");
 });
+
+// Like Part A, the "YouTube" buttons play the site's own MP4 in a popup once PART_B.videoFile is set.
+test("Part B: the YouTube card plays the presentation video in a popup", async ({ page }) => {
+  await page.goto("/part-b/");
+  const card = page.getByTestId("partb-link-youtube");
+  const href = await card.getAttribute("href");
+  test.skip(!href?.endsWith(".mp4"), "PART_B.videoFile is not set yet");
+  await card.click();
+  await expect(page.getByTestId("video-dialog")).toBeVisible();
+  await expect(page.getByTestId("video-player")).toHaveAttribute("src", href!);
+});

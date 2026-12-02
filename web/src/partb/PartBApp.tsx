@@ -2,6 +2,8 @@ import { MotionConfig } from "motion/react";
 
 import { Footer } from "../components/layout/Footer";
 import { Navbar } from "../components/layout/Navbar";
+import { VideoProvider } from "../components/layout/VideoDialog";
+import { PART_B } from "../config/partb";
 import { PartBDataProvider } from "./data";
 import { Dataset } from "./sections/Dataset";
 import { Hero } from "./sections/Hero";
@@ -22,6 +24,7 @@ export default function PartBApp() {
   return (
     <MotionConfig reducedMotion="user">
       <PartBDataProvider>
+        <VideoProvider src={PART_B.videoFile} title="Part B · Simple RNN vs LSTM: presentation">
         <a href="#main" className="skip-link">
           Skip to content
         </a>
@@ -35,6 +38,7 @@ export default function PartBApp() {
           <Links />
         </main>
         <Footer page="b" />
+        </VideoProvider>
       </PartBDataProvider>
     </MotionConfig>
   );

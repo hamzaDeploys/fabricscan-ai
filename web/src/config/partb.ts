@@ -16,6 +16,12 @@ export const PART_B = {
   reportUrl: `${REPO}/blob/main/part_b/docs/REPORT.md`,
   presentationUrl: `${REPO}/blob/main/part_b/docs/Part_B_RNN_vs_LSTM_Presentation.pptx`,
   youtubeUrl: "",
+  /**
+   * The presentation video served by this site, like Part A: the "YouTube" buttons play it in a popup.
+   * Put the MP4 at web/public/video/part-b-presentation.mp4 and set this to "/video/part-b-presentation.mp4".
+   * While it is empty the buttons show "Coming soon" (or open youtubeUrl, if that is set).
+   */
+  videoFile: "",
   linkedinPostUrl: "",
   datasetUrl: "https://www.kaggle.com/datasets/nicapotato/womens-ecommerce-clothing-reviews",
   dataFolderUrl: `${REPO}/tree/main/part_b/data`,

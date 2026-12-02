@@ -1,6 +1,8 @@
 import { ArrowDown, BarChart3, MessageSquareText } from "lucide-react";
 import { motion } from "motion/react";
 
+import { useVideoLink } from "../../components/layout/VideoDialog";
+import { YouTubeIcon } from "../../components/layout/icons";
 import { PART_B } from "../../config/partb";
 import { pct } from "../../lib/format";
 import { MODEL_COLOR, usePartBData } from "../data";
@@ -8,6 +10,7 @@ import { KINDS } from "../types";
 
 export function Hero() {
   const { metrics } = usePartBData();
+  const videoLink = useVideoLink();
   return (
     <section id="top" className="hero-bg dark relative overflow-hidden border-b border-line">
       <div className="weave pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
@@ -30,6 +33,11 @@ export function Hero() {
             <a href="#results" className="btn btn-secondary">
               <BarChart3 className="size-4" aria-hidden="true" /> See the comparison
             </a>
+            {PART_B.videoFile && (
+              <a {...videoLink} className="btn btn-secondary" data-testid="partb-hero-video">
+                <YouTubeIcon className="size-4 text-[#ff0033]" /> YouTube
+              </a>
+            )}
           </div>
         </motion.div>
 

@@ -41,6 +41,7 @@ function projectLinks(): Plugin {
     ["Part B metrics (JSON)", PART_B_FILES.metrics],
     ["Part B report", PART_B.reportUrl],
     ["Part B presentation", PART_B.presentationUrl],
+    ["Part B presentation video (MP4)", PART_B.videoFile],
     ["Part B YouTube video", PART_B.youtubeUrl],
     ["Part B LinkedIn post", PART_B.linkedinPostUrl],
   ];
@@ -77,6 +78,7 @@ function projectLinks(): Plugin {
         metrics: PART_B_FILES.metrics,
         report: PART_B.reportUrl,
         presentation: PART_B.presentationUrl,
+        video: PART_B.videoFile,
         youtube: PART_B.youtubeUrl,
         linkedin_post: PART_B.linkedinPostUrl,
       },

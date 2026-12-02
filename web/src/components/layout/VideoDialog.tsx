@@ -3,10 +3,21 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 
 import { DOWNLOADS } from "../../config/site";
 
-const VideoContext = createContext<() => void>(() => undefined);
+const VideoContext = createContext<{ open: () => void; src: string }>({ open: () => undefined, src: DOWNLOADS.video });
 
-/** The presentation video in a popup. The player only exists while the popup is open, so the file loads on demand. */
-export function VideoProvider({ children }: { children: ReactNode }) {
+/**
+ * A presentation video in a popup. The player only exists while the popup is open, so the file loads on demand.
+ * Part A uses the defaults; Part B passes its own file and title.
+ */
+export function VideoProvider({
+  children,
+  src = DOWNLOADS.video,
+  title = "FabricScan AI: project presentation",
+}: {
+  children: ReactNode;
+  src?: string;
+  title?: string;
+}) {
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const openVideo = useCallback(() => setOpen(true), []);
@@ -17,7 +28,7 @@ export function VideoProvider({ children }: { children: ReactNode }) {
   }, [open]);
 
   return (
-    <VideoContext.Provider value={openVideo}>
+    <VideoContext.Provider value={{ open: openVideo, src }}>
       {children}
       <dialog
         ref={dialog}
@@ -31,10 +42,10 @@ export function VideoProvider({ children }: { children: ReactNode }) {
           <div>
             <div className="flex items-center justify-between gap-3 border-b border-line py-2 pr-2 pl-4 sm:pl-5">
               <h2 id="video-title" className="truncate font-display text-sm font-semibold text-ink sm:text-base">
-                FabricScan AI: project presentation
+                {title}
               </h2>
               <div className="flex shrink-0 items-center gap-1">
-                <a href={DOWNLOADS.video} download className="btn btn-ghost px-2.5" aria-label="Download the video" title="Download the video">
+                <a href={src} download className="btn btn-ghost px-2.5" aria-label="Download the video" title="Download the video">
                   <Download className="size-5" aria-hidden="true" />
                 </a>
                 <button type="button" className="btn btn-ghost px-2.5" aria-label="Close video" title="Close" onClick={() => setOpen(false)}>
@@ -43,7 +54,7 @@ export function VideoProvider({ children }: { children: ReactNode }) {
               </div>
             </div>
             <video
-              src={DOWNLOADS.video}
+              src={src}
               controls
               autoPlay
               playsInline
@@ -59,12 +70,12 @@ export function VideoProvider({ children }: { children: ReactNode }) {
 
 /** Props for a link that plays the video in the popup. Crawlers and "open in new tab" still get the file itself. */
 export function useVideoLink() {
-  const openVideo = useContext(VideoContext);
+  const { open, src } = useContext(VideoContext);
   return {
-    href: DOWNLOADS.video,
+    href: src,
     onClick: (e: MouseEvent) => {
       e.preventDefault();
-      openVideo();
+      open();
     },
   };
 }

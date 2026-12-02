@@ -6,10 +6,11 @@ import { GitHubIcon, LinkedInIcon, YouTubeIcon } from "./icons";
 import { Logo } from "./Logo";
 import { useVideoLink } from "./VideoDialog";
 
-/** Footer of both pages. Part B has its own text and video link (hidden until PART_B.youtubeUrl is set). */
+/** Footer of both pages. Part B has its own text and video link (hidden until PART_B.videoFile or youtubeUrl is set). */
 export function Footer({ page = "a" }: { page?: "a" | "b" }) {
-  const partAVideo = useVideoLink();
-  const videoLink = page === "a" ? partAVideo : PART_B.youtubeUrl ? { href: PART_B.youtubeUrl, target: "_blank", rel: "noreferrer" } : null;
+  const popup = useVideoLink(); // plays the page's own video (Part A's, or Part B's inside its VideoProvider)
+  const videoLink =
+    page === "a" || PART_B.videoFile ? popup : PART_B.youtubeUrl ? { href: PART_B.youtubeUrl, target: "_blank", rel: "noreferrer" } : null;
   return (
     <footer className="dark relative border-t border-line bg-surface">
       <div className="absolute inset-x-0 -top-px h-0.5 opacity-70" style={{ background: "var(--grad-line)" }} aria-hidden="true" />
