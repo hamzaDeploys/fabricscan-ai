@@ -15,13 +15,14 @@ on the same text dataset, 22,636 customer reviews from the Kaggle "Women's E-Com
 classify each review as **Positive, Neutral or Negative**. The labels come from the customers' star ratings. Both
 models share the same vocabulary, embedding size, number of recurrent units, padding mask, optimiser, class weights,
 seed and early-stopping rule; only the recurrent layer differs. On a held-out test set of 3,396 reviews the LSTM
-reaches **79.5 % accuracy and a macro F1 of 0.606**, against **78.5 % and 0.544** for the Simple RNN. The macro F1
-gain of 0.061 is significant (paired bootstrap 95 % interval 0.035 to 0.088) and comes from the harder Negative and
-Neutral classes; the 1-point accuracy gain is not significant on its own (McNemar p = 0.13). The LSTM's lead is
-largest on long reviews, while on very short texts (review titles alone) the Simple RNN is as good or slightly
-better, which matches the theory of the two cells. A first version of both models misread one-line reviews ("Good"
-came out Negative); masking the padding and adding review titles as short training examples fixed most of these
-cases. Both models are exported to ONNX and run side by side in the browser.
+reaches **80.2 % accuracy and a macro F1 of 0.609**, the Simple RNN **80.4 % and 0.592**. The LSTM is better on the
+Neutral class and on long reviews (macro F1 0.605 vs 0.568 for 80+ words), but with the final, softer class weights
+the overall gap is small and not statistically significant. An experiment with fully balanced class weights shows
+where the LSTM's strength lies: there the Simple RNN dropped to a macro F1 of 0.544 while the LSTM held 0.605, a
+significant difference. Testing the live demo with everyday sentences exposed two problems, misread one-line reviews
+and mildly positive texts labelled Neutral; masking the padding, adding review titles as short training examples and
+softening the class weights fixed most of them (LSTM: 21 → 25 of 30 hand-written sentences correct). Both models run
+side by side in the browser.
 
 ## 1. Problem statement
 
@@ -37,7 +38,7 @@ the basic RNN when everything else is kept equal.
 1. Prepare one text dataset with three sentiment classes and a clean, reproducible train / validation / test split.
 2. Train a Simple RNN and an LSTM on it under identical conditions.
 3. Compare them on accuracy, macro F1, per-class results, confusion matrices, review length, short texts, training
-   cost and inference speed, with a significance test.
+   cost and inference speed, with significance tests.
 4. Publish code, data, weights, a live demo, this report, a presentation video and a LinkedIn post, in the same format
    as Part A.
 
@@ -80,8 +81,11 @@ No review was labelled by hand: the label is what the customer chose. This is ch
   used as a separate example with the review's label, but only inside its own split: training uses 15,845 reviews +
   13,778 titles, validation 3,395 reviews + 2,951 titles. The **test set stays the 3,396 full reviews**; the 2,942
   test titles are reported separately as a short-text test.
+* **Hand-written check:** 30 everyday sentences written by the author, 10 per class
+  ([data/handwritten.csv](../data/handwritten.csv)), to see how the models handle text unlike the shop's reviews.
+  The labels are the author's judgement, so this is a sanity check, not a benchmark.
 
-The test split was used once, after training, for the final numbers. Model selection (early stopping) used only the
+The test split was used once per training run, after training. Model selection (early stopping) used only the
 validation split. A unit test checks that no review text appears in two splits.
 
 ### 3.4 Text encoding
@@ -127,7 +131,7 @@ forget gate decides what to keep. Recurrent layer: 4 × 8,256 = 33,024 parameter
 
 | Setting | Value |
 |---|---|
-| Loss | sparse categorical cross-entropy with class weights (Negative 3.19, Neutral 2.67, Positive 0.43) |
+| Loss | sparse categorical cross-entropy with class weights (final: Negative 1.79, Neutral 1.63, Positive 0.66) |
 | Optimiser | Adam, learning rate 0.001, gradient clipping (clipnorm 1.0) |
 | Batch size / max epochs | 64 / 15 |
 | Early stopping | best validation macro F1, patience 3, best weights restored |
@@ -136,25 +140,28 @@ forget gate decides what to keep. Recurrent layer: 4 × 8,256 = 33,024 parameter
 
 **Why macro F1?** With 77 % Positive reviews, a model that always says "Positive" already scores 77.1 % accuracy on
 the test set and is useless. Macro F1 averages the F1 score of the three classes equally, so the rare classes count
-as much as the common one. Class weights make mistakes on Negative and Neutral reviews cost more during training for
-the same reason.
+as much as the common one.
+
+**Class weights.** Weights make mistakes on the rare classes cost more. "Balanced" weights (n / (3 · count): Negative
+3.19, Neutral 2.67, Positive 0.43) make all classes weigh the same in total. The final models use the **square root**
+of these, a softer correction; section 5.6 explains why and compares both.
 
 ### 4.3 Deployment
 
 Both trained models were converted to ONNX (tf2onnx, opset 17). On all test reviews and titles the ONNX outputs
-differ from Keras by at most 1 × 10⁻⁵, with identical predicted classes. The website (React, TypeScript, ONNX Runtime
+differ from Keras by at most 5 × 10⁻⁶, with identical predicted classes. The website (React, TypeScript, ONNX Runtime
 Web) loads both models and the vocabulary, tokenizes the visitor's text exactly like Python and runs both networks on
 every prefix of the review (word 1, words 1-2, ...) in one batch. This draws the "opinion while reading" chart.
 Nothing is uploaded.
 
-## 5. Results
+## 5. Results (final models, square-root class weights)
 
 ### 5.1 Test set (3,396 full reviews)
 
 | Model | Accuracy | Macro F1 | Precision / Recall / F1 Negative | Precision / Recall / F1 Neutral | Precision / Recall / F1 Positive |
 |---|---|---|---|---|---|
-| Simple RNN | 78.5 % | 0.544 | 0.424 / 0.476 / 0.448 | 0.289 / 0.257 / 0.272 | 0.911 / 0.912 / **0.912** |
-| **LSTM** | **79.5 %** | **0.606** | **0.484 / 0.614 / 0.542** | **0.349 / 0.382 / 0.365** | **0.935** / 0.887 / 0.910 |
+| Simple RNN | **80.4 %** | 0.592 | 0.445 / **0.679** / 0.537 | **0.365** / 0.281 / 0.317 | 0.938 / **0.906** / **0.922** |
+| **LSTM** | 80.2 % | **0.609** | **0.497** / 0.648 / **0.562** | 0.345 / **0.354** / **0.349** | 0.938 / 0.895 / 0.916 |
 
 ![Test metrics](../results/figures/comparison.png)
 
@@ -162,9 +169,10 @@ Nothing is uploaded.
 
 ![Confusion matrices](../results/figures/confusion_matrices.png)
 
-The LSTM finds clearly more of the negative reviews (recall 61.4 % vs 47.6 %) and of the neutral ones (38.2 % vs
-25.7 %). The Simple RNN pushes many neutral reviews into Positive (172 of 424, against 122 for the LSTM). On the
-Positive class the two are equal (F1 0.912 vs 0.910). Neutral remains the hardest class for both.
+The two models make different kinds of mistakes. The Simple RNN is more extreme: it calls 186 of the 424 neutral
+reviews Negative (LSTM 154) and recognises only 28 % of them as Neutral. The LSTM uses the Neutral class more (35 % of
+neutral reviews found), at the price of pulling more positive reviews into Neutral (196 vs 131). Neutral remains the
+hardest class for both.
 
 ### 5.3 Review length and short texts
 
@@ -172,15 +180,16 @@ Positive class the two are equal (F1 0.912 vs 0.910). Neutral remains the hardes
 
 | Test texts | Number | Simple RNN macro F1 | LSTM macro F1 | Gap |
 |---|---|---|---|---|
-| titles alone (median 3 words) | 2,942 | **0.587** | 0.573 | −0.014 |
-| short reviews (< 40 words) | 912 | 0.554 | 0.607 | +0.053 |
-| medium reviews (40-79 words) | 1,317 | 0.552 | 0.603 | +0.051 |
-| long reviews (80+ words) | 1,167 | 0.527 | 0.606 | **+0.079** |
+| titles alone (median 3 words) | 2,942 | **0.599** | 0.586 | −0.013 |
+| short reviews (< 40 words) | 912 | 0.617 | 0.628 | +0.011 |
+| medium reviews (40-79 words) | 1,317 | 0.598 | 0.601 | +0.003 |
+| long reviews (80+ words) | 1,167 | 0.568 | 0.605 | **+0.037** |
 
-The LSTM's score stays flat as reviews get longer (0.607 → 0.606), while the Simple RNN's drops (0.554 → 0.527), so
-the gap is widest on long reviews. On titles of a few words there is no long-range information to keep, and the
-Simple RNN is as good as the LSTM (slightly better here). Together this is the pattern the theory predicts: the
-LSTM's gated memory pays off when information has to travel over many steps.
+The Simple RNN's score falls as reviews get longer (0.617 → 0.568) while the LSTM's barely moves (0.628 → 0.605), so
+the gap is widest on long reviews. On titles of a few words the Simple RNN is as good as the LSTM. This is the pattern
+the theory predicts: the LSTM's gated memory helps when information has to travel over many steps, and is not needed
+when there are only a few. (For long reviews alone the bootstrap interval of the gain is −0.006 to 0.077: suggestive,
+not conclusive.)
 
 ### 5.4 Training behaviour and cost
 
@@ -188,81 +197,115 @@ LSTM's gated memory pays off when information has to travel over many steps.
 
 | Model | Epochs run | Best epoch | Best val. macro F1 | Time / epoch | Total training | Inference (ONNX, 1 CPU thread) |
 |---|---|---|---|---|---|---|
-| Simple RNN | 6 | 3 | 0.583 | ~10 s | 67 s | 3.2 ms per review |
-| LSTM | 8 | 5 | 0.615 | ~40 s | 332 s | 4.4 ms per review |
+| Simple RNN | 5 | 2 | 0.596 | ~27 s | 147 s | 10.1 ms per review |
+| LSTM | 9 | 6 | 0.633 | ~71 s | 667 s | 11.8 ms per review |
 
-Both models overfit after a few epochs: training loss keeps falling, while validation loss is lowest at epoch 3 for
-both and rises afterwards. Early stopping restored the epoch with the best validation macro F1. The LSTM costs about four times more training
-time per epoch on a CPU, because each step computes four gate transforms instead of one, and is about 40 % slower at
-inference. Both are fast enough for a browser.
+Both models overfit after a few epochs: training loss keeps falling, while validation loss is lowest at epoch 2 for
+both and rises afterwards. Early stopping restored the epoch with the best validation macro F1. The LSTM costs about
+three times more training time per epoch, because each step computes four gate transforms instead of one, and
+learns more slowly but for longer (best epoch 6 vs 2). Times were measured on a laptop that was also doing other work,
+so only the ratio between the two models is meaningful; both are fast enough for a browser.
 
 ### 5.5 Review-by-review agreement and significance
 
 | | Reviews | Share |
 |---|---|---|
-| Both right | 2,441 | 71.9 % |
-| Only the LSTM right | 259 | 7.6 % |
-| Only the Simple RNN right | 225 | 6.6 % |
-| Both wrong | 471 | 13.9 % |
+| Both right | 2,524 | 74.3 % |
+| Only the LSTM right | 198 | 5.8 % |
+| Only the Simple RNN right | 207 | 6.1 % |
+| Both wrong | 467 | 13.8 % |
 
-* **Accuracy:** McNemar's test on the 484 reviews where exactly one model is right gives χ² = (|259 − 225| − 1)² /
-  484 = 2.25, p = 0.13. The 1-point accuracy difference alone is **not** significant.
-* **Macro F1:** a paired bootstrap (2,000 resamples of the test set, both models scored on the same resample) gives a
-  macro F1 gain of 0.061 with a 95 % interval of **0.035 to 0.088**; no resample favoured the Simple RNN. The LSTM's
-  advantage is significant where it matters, on the minority classes.
+* **Accuracy:** McNemar's test on the 405 reviews where exactly one model is right gives χ² = 0.16, p = 0.69: no
+  difference.
+* **Macro F1:** a paired bootstrap (2,000 resamples of the test set) gives an LSTM gain of 0.017 with a 95 % interval
+  of −0.009 to 0.041. The LSTM is ahead in 90 % of resamples, but the difference is not significant at the 5 % level.
 
-### 5.6 Short, hand-written reviews (before and after the fix)
+### 5.6 Experiment: how strong should the class weights be?
 
-The first trained version (without padding mask and title examples) scored somewhat lower on full reviews (LSTM
-75.1 % accuracy, macro F1 0.593; Simple RNN 73.3 %, 0.547) and failed on one-line texts typed into the website. Twenty such sentences were checked by hand; some of them:
+The first training runs used fully balanced class weights. The live demo then showed that mildly positive sentences
+("Very nice quality", "Nice shirt, I like the color") came out Neutral or even Negative. The reason: with weights
+0.43 for Positive and 2.67 for Neutral, a Neutral mistake costs six times more than a Positive one, so the models
+learned to answer Neutral whenever a text was not clearly enthusiastic. Both models were retrained with the square
+root of the weights; nothing else changed.
 
-| Text | First LSTM | Final LSTM | Final Simple RNN |
+| Class weights | Model | Accuracy | Macro F1 | Titles macro F1 | Hand-written (of 30) |
+|---|---|---|---|---|---|
+| balanced (3.19 / 2.67 / 0.43) | Simple RNN | 78.5 % | 0.544 | 0.587 | 24 |
+| balanced | LSTM | 79.5 % | 0.605 | 0.573 | 21 (Positive 6 of 10) |
+| **square root (1.79 / 1.63 / 0.66)** | Simple RNN | 80.4 % | 0.592 | 0.599 | 24 |
+| **square root** | LSTM | 80.2 % | 0.609 | 0.586 | **25** (Positive 9 of 10) |
+
+Softer weights improved almost every number for both models (the Simple RNN's hand-written score stayed at 24),
+and the LSTM now recognises 9 of 10 positive everyday
+sentences instead of 6. The interesting part is the comparison: with balanced weights the LSTM was clearly better
+(macro F1 gain 0.061, bootstrap 95 % interval 0.035 to 0.088), and the Simple RNN gained most from the change
+(+0.048 macro F1, against +0.004 for the LSTM). A plausible explanation: large class weights scale up the gradients
+of the rare examples, and the LSTM's gated memory copes with these larger, noisier updates better than the Simple
+RNN. With gentle weights the Simple RNN almost closes the gap on overall
+scores, while the LSTM keeps its advantage on long reviews and on the Neutral class. The metrics of the balanced run
+are kept in [results/metrics_balanced_weights.json](../results/metrics_balanced_weights.json).
+
+### 5.7 Short, hand-written sentences
+
+| Text | First LSTM (no mask, balanced) | Final LSTM | Final Simple RNN |
 |---|---|---|---|
-| "Good" | Negative 54 % | Positive 52 % | Positive 38 % |
-| "Terrible" | Negative 80 % | Negative 97 % | Negative 93 % (first RNN: Positive 65 %) |
-| "I hate it" | Negative 51 % | Negative 70 % | Negative 62 % (first RNN: Positive 53 %) |
-| "It's okay" | Negative 57 % | Neutral 53 % | Neutral 51 % |
-| "The product is good" | Negative 61 % | still Negative 52 % | Neutral 58 % |
-| "Not bad" | Negative 75 % | still Negative 65 % | still Negative 66 % |
+| "Good" | Negative 54 % | **Positive 76 %** | Positive 55 % |
+| "Terrible" | Negative 80 % | Negative 97 % | Negative 74 % |
+| "I hate it" | Negative 51 % | Negative 52 % | Neutral 38 % |
+| "It's okay" | Negative 57 % | **Neutral 64 %** | Neutral 48 % |
+| "The product is good" | Negative 61 % | Neutral 38 % | Neutral 40 % |
+| "Not bad" | Negative 75 % | Negative 70 % | Negative 67 % |
+| "Fabric was good, like the design, price range was quite good" | – | Neutral 48 % | Negative 49 % |
 
-Most cases were fixed. "Not bad" and "The product is good" are still wrong: double negations are rare in the data,
-and in these clothing reviews "good" is a weak word that often appears in 3-star reviews ("good quality but..."),
-while happy customers write "love". This is a limit of the data, not something more epochs would fix.
+Most short sentences are now right, but three kinds still fail, and all three come from the data:
 
-### 5.7 Examples from the test set
+* **Double negations** ("Not bad") are rare in the reviews.
+* **"Good" is a weak word here.** Happy customers write "love", "perfect", "gorgeous"; "good" often appears in
+  3-star reviews ("good quality but...").
+* **Praise of the fabric alone sounds like the start of a complaint.** In the training titles that mention "fabric",
+  only 49 % are positive (77 % overall), because customers typically write "Beautiful fabric, but frumpy looking on
+  me" or "Fabric was divine, but...". Even "Fabric is good" alone comes out Neutral or Negative. The last example in
+  the table, a positive sentence, fails for this reason.
+
+### 5.8 Examples from the test set
 
 | True label | Review (shortened) | Simple RNN | LSTM |
 |---|---|---|---|
-| Negative (1★) | "Really wanted to luv this top buttt it ran small in arm length & in the front…" | Neutral 53 % | **Negative 100 %** |
-| Neutral (3★) | "Sunset orange - not raspberry. Billowy top - perfect for casual comfort. the topic is definitely not raspberry…" | Positive 54 % | **Neutral 90 %** |
-| Positive (5★) | "Great off the shoulder top. Off the shoulder is everywhere and this is a great shirt for the fall." | Neutral 47 % | **Positive 100 %** |
-| Positive (5★) | "Cute shirt. Unlike other reviews, i did not have a problem with the seam…" | **Positive 99 %** | Neutral 65 % |
-| Neutral (3★) | "Short. I really loved this dress. it ran small but it was also shorter than i imagined…" | Neutral 97 % | Neutral 97 % |
+| Negative (1★) | "Not flattering. The picture makes the pants appear flattering and comfortable. but they are not flat…" | Neutral 61 % | **Negative 96 %** |
+| Neutral (3★) | "While this is gorgeous in person, if you have a larger bust the v-neck will look really weird…" | Positive 56 % | **Neutral 88 %** |
+| Positive (5★) | "Very slimming. At first, i thought that this sweater would be too thin and show any imperfections, b…" | Neutral 56 % | **Positive 100 %** |
+| Positive (5★) | "First, thanks retailer for not putting itchy wool or fur in this! it's so soft!…" | **Positive 96 %** | Neutral 76 % |
+| Neutral (3★) | "Cute shirt but not worth the price. i did purchase it at 20% off…" | Neutral 65 % | Neutral 79 % |
 
-The first example starts positive ("wanted to luv") and turns negative; the LSTM keeps the turn, the Simple RNN ends
-undecided. The fourth shows the opposite: the LSTM is misled by "problem with the seam" despite the negation. All
-examples can be tried on the website, where the "opinion while reading" chart shows each model's state word by word.
+The first three reviews change direction ("appear flattering… but they are not", "At first, i thought… too thin,
+b[ut]…"); the LSTM follows the turn, the Simple RNN ends undecided. The fourth shows the opposite: the LSTM appears to be
+misled by "itchy wool" despite the "not". All examples can be tried on the website, where the "opinion while reading" chart
+shows each model's state word by word.
 
 ## 6. Discussion
 
-* **The LSTM is the better model overall**, by 6.1 points of macro F1 (significant) and 1.0 point of accuracy (not
-  significant on its own). Its gains are on the Negative and Neutral classes and on long reviews. The cost is small:
-  5 % more parameters, about five minutes of CPU training and a few milliseconds per review.
-* **The Simple RNN is not useless.** On short texts and on the Positive class it matches the LSTM. When the opinion
-  is in the last few words, its short memory is enough.
-* **Neutral is the real bottleneck** (F1 0.27-0.37). A 3-star review usually mixes praise and complaints, so the
+* **The LSTM is the better model, but by less than expected.** It has the higher macro F1 (0.609 vs 0.592), handles
+  long reviews and reviews that change direction better, and uses the Neutral class more sensibly. Overall accuracy is
+  the same, and the overall macro F1 gap is not significant with the final training settings.
+* **The LSTM is more robust to the training setup.** Under strong class weights the Simple RNN lost 5 points of macro
+  F1 and the LSTM almost nothing. In practice this means the Simple RNN needs more careful tuning to reach the same
+  result.
+* **Reviews are short enough for a Simple RNN.** Median 62 words, and the title often decides the sentiment. With
+  longer documents the gap would likely widen.
+* **Neutral is the real bottleneck** (F1 0.32-0.35). A 3-star review usually mixes praise and complaints, so the
   boundary to Positive and Negative is fuzzy even for people, and the star label itself is noisy.
-* **Accuracy alone would mislead.** Always answering "Positive" gives 77.1 %; both models are only 1-2 points above
-  that in accuracy, but far above it in macro F1, because they actually recognise the rare classes.
-* **Test on what users will type.** The first version looked fine on the test set and still failed on one-word
-  inputs, because the test set contained no such texts. Checking the live demo by hand found the problem.
+* **Accuracy alone would mislead.** Always answering "Positive" gives 77.1 %; both models are only 3 points above that
+  in accuracy, but far above it in macro F1, because they actually recognise the rare classes.
+* **Test on what users will type.** The test-set scores looked fine before every fix; the problems were found only by
+  typing everyday sentences into the live demo.
 
 ## 7. Problems faced and solutions
 
 | Problem | Solution |
 |---|---|
-| 77 % of reviews are Positive, so a model can reach 77 % accuracy by always answering Positive | class weights in the loss from the start; model selection and reporting on macro F1 |
+| 77 % of reviews are Positive, so a model can reach 77 % accuracy by always answering Positive | class weights; model selection and reporting on macro F1 |
 | Short inputs ("Good", "Terrible") were misclassified: a one-word review was read as 127 padding steps + 1 word, and short texts were rare in training | padding mask (`mask_zero=True`) and review titles as extra short training examples; a separate short-text test (test titles) |
+| Mildly positive sentences came out Neutral / Negative | softer (square-root) class weights; a 30-sentence hand-written check |
 | Validation scores move a lot from epoch to epoch and both models overfit after a few epochs | early stopping on validation macro F1 with best-weight restore; dropout 0.3; gradient clipping |
 | The website must encode text exactly like Python | a deliberately simple tokenizer, the vocabulary exported as JSON, and an automated parity test (token ids from Python vs TypeScript) |
 | HTML codes such as `&amp;#39;` inside the source texts | decoded during data preparation |
@@ -270,35 +313,39 @@ examples can be tried on the website, where the "opinion while reading" chart sh
 ## 8. Limitations
 
 * Labels come from star ratings and are noisy, especially for Neutral.
-* One run with one seed per model; the variance between seeds was not measured. The significance tests cover the
-  test-set sample, not training randomness.
-* English only, women's clothing only; reviews of other products ("the product is good") or in other languages are
-  outside the training data.
+* One run with one seed per configuration; the variance between seeds was not measured, and with gaps this small a
+  different seed could change the order of the two models on some metrics.
+* English only, women's clothing only, with the shop's own style of writing; everyday sentences outside that style
+  ("the product is good", "fabric is good") are often misread.
 * Double negations ("not bad") and sarcasm are often misread.
 * Small models without pre-trained word embeddings; words seen fewer than two times in training are unknown.
 
 ## 9. Future work
 
 * Several seeds per model and confidence intervals over training runs.
-* Bidirectional LSTM / GRU, and pre-trained embeddings (GloVe) or a small Transformer as a stronger baseline.
+* Pre-trained word embeddings (GloVe), which know that "good" is positive from general text, and a Bidirectional
+  LSTM / GRU or a small Transformer as stronger baselines.
+* Hand-labelled sentiment instead of star ratings for the Neutral class.
 * An aspect-level output (fit, fabric, size, colour), which would connect the reviews back to the fabric defects of
   Part A.
 
 ## 10. Conclusion
 
-Trained under identical conditions on 22,636 clothing reviews, the LSTM beats the Simple RNN on macro F1 (0.606 vs
-0.544, 95 % interval of the gain 0.035 to 0.088) and slightly on accuracy (79.5 % vs 78.5 %). The advantage comes from
-long reviews and from the rare Negative and Neutral classes, exactly where the LSTM's gated memory should help; on
-very short texts the two cells are equal. Both models, the data and the full results are public, and the website lets
-anyone compare the two networks on their own text.
+Trained under identical conditions on 22,636 clothing reviews, the LSTM reaches a higher macro F1 than the Simple RNN
+(0.609 vs 0.592) at the same accuracy (80.2 % vs 80.4 %). Its advantage shows where the theory says it should: on long
+reviews, on reviews that change direction, and in staying stable when training conditions are harsh (balanced class
+weights: 0.605 vs 0.544). On short texts the two cells are equal. Building the live demo was as instructive as the
+training: everyday sentences revealed problems that the test set did not, and fixing them made both models better.
+The models, data and full results are public, and the website lets anyone compare the two networks on their own text.
 
 ## 11. Reproducing the results
 
 ```bash
 pip install -r requirements.txt
-python part_b/scripts/prepare_data.py     # Kaggle CSV → part_b/data/{train,val,test}.csv
-python part_b/scripts/train.py            # both models → part_b/weights, part_b/results, web/public/part-b
-python part_b/predict.py --eval           # accuracy and macro F1 of both ONNX models (test reviews and titles)
+python part_b/scripts/prepare_data.py                          # Kaggle CSV → part_b/data/{train,val,test}.csv
+python part_b/scripts/train.py                                 # final models (square-root class weights)
+python part_b/scripts/train.py --class-weights balanced --no-web   # the balanced-weights experiment
+python part_b/predict.py --eval                                # accuracy and macro F1 of both ONNX models
 pytest part_b/tests
 ```
 
@@ -317,4 +364,4 @@ pytest part_b/tests
 8. Chollet, F. et al. Keras. https://keras.io · ONNX Runtime. https://onnxruntime.ai
 
 *This report was drafted with the help of an AI assistant and checked against the project's results files
-(`part_b/results/metrics.json`).*
+(`part_b/results/metrics.json`, `part_b/results/metrics_balanced_weights.json`).*

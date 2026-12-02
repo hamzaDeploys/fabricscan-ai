@@ -1,20 +1,20 @@
 [
   {
-    "id": 4458,
+    "id": 9262,
     "rating": 1,
     "label": "negative",
-    "text": "Beyond boxy. I am not sure who would look good in this dress. it is extremely oversized with tons of fabric that will not flatter anyone!",
+    "text": "See through!. I read all the reviews about the fabric being see through, but liked the dress enough to give it a shot. it is soooo see through. this trally could only be worn on a beach. very disappointed.",
     "why": "both models agree: negative",
     "probs": {
       "rnn": [
-        0.9537,
-        0.0416,
-        0.0048
+        0.8643,
+        0.1341,
+        0.0016
       ],
       "lstm": [
-        0.9989,
-        0.001,
-        0.0001
+        0.9735,
+        0.025,
+        0.0016
       ]
     }
   },
@@ -26,14 +26,14 @@
     "why": "both models agree: negative",
     "probs": {
       "rnn": [
-        0.9372,
-        0.0617,
-        0.0011
+        0.8437,
+        0.1532,
+        0.0031
       ],
       "lstm": [
-        0.9927,
-        0.0068,
-        0.0005
+        0.9873,
+        0.012,
+        0.0007
       ]
     }
   },
@@ -45,14 +45,90 @@
     "why": "both models agree: neutral",
     "probs": {
       "rnn": [
-        0.0065,
-        0.966,
-        0.0274
+        0.2325,
+        0.6969,
+        0.0706
       ],
       "lstm": [
-        0.0032,
-        0.9671,
-        0.0297
+        0.0026,
+        0.7521,
+        0.2453
+      ]
+    }
+  },
+  {
+    "id": 9127,
+    "rating": 3,
+    "label": "neutral",
+    "text": "Cute shirt but not worth the price. i did purchase it at 20% off but would have waited for a better sale. the yellow is a nice fall color",
+    "why": "both models agree: neutral",
+    "probs": {
+      "rnn": [
+        0.1609,
+        0.6527,
+        0.1864
+      ],
+      "lstm": [
+        0.0409,
+        0.786,
+        0.173
+      ]
+    }
+  },
+  {
+    "id": 15681,
+    "rating": 5,
+    "label": "positive",
+    "text": "Gorgeous.. So lovely. perfect print / graphic. want to buy in both colors but the yellow is perfection.",
+    "why": "both models agree: positive",
+    "probs": {
+      "rnn": [
+        0.0003,
+        0.0029,
+        0.9967
+      ],
+      "lstm": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  {
+    "id": 7277,
+    "rating": 5,
+    "label": "positive",
+    "text": "Love this twist-front tee. Love the petroleum blue unique twist design love the sleeve length perfect for work -- neckline not too low great by itself or with a bib necklace and black jacket absolute winner",
+    "why": "both models agree: positive",
+    "probs": {
+      "rnn": [
+        0.0004,
+        0.0034,
+        0.9961
+      ],
+      "lstm": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  {
+    "id": 16090,
+    "rating": 1,
+    "label": "negative",
+    "text": "Not flattering. The picture makes the pants appear flattering and comfortable. but they are not flattering at all. they seemed much bigger than they should have been and the \"fold over\" portion was not necessary.",
+    "why": "only the LSTM is right",
+    "probs": {
+      "rnn": [
+        0.2745,
+        0.6124,
+        0.1131
+      ],
+      "lstm": [
+        0.9643,
+        0.0267,
+        0.0091
       ]
     }
   },
@@ -61,131 +137,55 @@
     "rating": 3,
     "label": "neutral",
     "text": "While this is gorgeous in person, if you have a larger bust the v-neck will look really weird. because its so deep, it gets skewed(i'm a d cup). if only the v were 1 or 2 inches higher! unfortunately it's going back.",
-    "why": "both models agree: neutral",
-    "probs": {
-      "rnn": [
-        0.0834,
-        0.8719,
-        0.0447
-      ],
-      "lstm": [
-        0.0588,
-        0.9035,
-        0.0377
-      ]
-    }
-  },
-  {
-    "id": 397,
-    "rating": 5,
-    "label": "positive",
-    "text": "Loving these jeans!. Great fit! no bagging and sagging and they fit true to size. very cute! for reference, i'm 5'2, 115 lbs and take a 26p. they look just like they do on the model. i highly recommend!",
-    "why": "both models agree: positive",
-    "probs": {
-      "rnn": [
-        0.0014,
-        0.0007,
-        0.9978
-      ],
-      "lstm": [
-        0.0,
-        0.0003,
-        0.9997
-      ]
-    }
-  },
-  {
-    "id": 2166,
-    "rating": 5,
-    "label": "positive",
-    "text": "Luxurious basic tee. I love simplicity in clothing and this tee fits the bill! i put it on and instantly feel basic elegance.",
-    "why": "both models agree: positive",
-    "probs": {
-      "rnn": [
-        0.0004,
-        0.0018,
-        0.9978
-      ],
-      "lstm": [
-        0.0,
-        0.0003,
-        0.9997
-      ]
-    }
-  },
-  {
-    "id": 3974,
-    "rating": 1,
-    "label": "negative",
-    "text": "Really wanted to luv this top buttt it ran small in arm length & in the front, bottom...backside was perfect coverage...also most important this top is see-through! item as pictured is not accurate!",
     "why": "only the LSTM is right",
     "probs": {
       "rnn": [
-        0.4515,
-        0.5324,
-        0.0161
+        0.0766,
+        0.3615,
+        0.5619
       ],
       "lstm": [
-        0.9972,
-        0.0024,
-        0.0003
+        0.0688,
+        0.8834,
+        0.0478
       ]
     }
   },
   {
-    "id": 14176,
-    "rating": 3,
-    "label": "neutral",
-    "text": "Sunset orange - not raspberry. Billowy top - perfect for casual comfort. the topic is definitely not raspberry-- it is a sunset orange. disappointed as i was going for a match. i should have gone off of the picture and not the color name.",
+    "id": 7777,
+    "rating": 5,
+    "label": "positive",
+    "text": "Very slimming. At first, i thought that this sweater would be too thin and show any imperfections, but it doesn't. the vertical ribbing really gives it a slimming effect and it is a perfect lightweight cover up that goes with pretty much anything.",
     "why": "only the LSTM is right",
     "probs": {
       "rnn": [
-        0.06,
-        0.3988,
-        0.5412
+        0.2009,
+        0.5558,
+        0.2433
       ],
       "lstm": [
-        0.0387,
-        0.895,
-        0.0663
+        0.0002,
+        0.0036,
+        0.9962
       ]
     }
   },
   {
-    "id": 6092,
+    "id": 15304,
     "rating": 5,
     "label": "positive",
-    "text": "Great off the shoulder top. Off the shoulder is everywhere and this is a great shirt for the fall.",
-    "why": "only the LSTM is right",
-    "probs": {
-      "rnn": [
-        0.0666,
-        0.4689,
-        0.4645
-      ],
-      "lstm": [
-        0.0003,
-        0.002,
-        0.9977
-      ]
-    }
-  },
-  {
-    "id": 8072,
-    "rating": 5,
-    "label": "positive",
-    "text": "Cute shirt. Unlike other reviews, i did not have a problem with the seam. this is a cute shirt that can be dressed up or down.",
+    "text": "First, thanks retailer for not putting itchy wool or fur in this! it's so soft! gorgeous bias for is super flattering for those of us with less than perfect bodies. for reference, i'm 5'5\", 32dd, 28, 38. size xs/s was perfect.",
     "why": "only the Simple RNN is right",
     "probs": {
       "rnn": [
-        0.0095,
-        0.0014,
-        0.9892
+        0.0076,
+        0.029,
+        0.9634
       ],
       "lstm": [
-        0.0479,
-        0.654,
-        0.2981
+        0.0675,
+        0.7603,
+        0.1723
       ]
     }
   }

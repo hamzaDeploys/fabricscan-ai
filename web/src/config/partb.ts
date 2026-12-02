@@ -14,7 +14,7 @@ export const PART_B = {
   path: "/part-b/",
   githubUrl: `${REPO}/tree/main/part_b`,
   reportUrl: `${REPO}/blob/main/part_b/docs/REPORT.md`,
-  presentationUrl: "",
+  presentationUrl: `${REPO}/blob/main/part_b/docs/Part_B_RNN_vs_LSTM_Presentation.pptx`,
   youtubeUrl: "",
   linkedinPostUrl: "",
   datasetUrl: "https://www.kaggle.com/datasets/nicapotato/womens-ecommerce-clothing-reviews",

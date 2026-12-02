@@ -55,7 +55,7 @@ export function Hero() {
                   <p className="font-display text-3xl font-bold text-ink tabular-nums">{m ? pct(m.test.macro_f1) : "…"}</p>
                   <p className="mt-2 text-xs text-muted">Accuracy</p>
                   <p className="font-display text-lg font-semibold text-ink-2 tabular-nums">{m ? pct(m.test.accuracy) : "…"}</p>
-                  {win && <p className="mt-2 text-xs font-semibold text-brand">Better model</p>}
+                  {win && <p className="mt-2 text-xs font-semibold text-brand">Higher macro F1</p>}
                 </div>
               );
             })}

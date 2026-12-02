@@ -19,7 +19,7 @@ export function HowItWorks() {
     ["Short texts", "every review's title is also a training example on its own (\"Love it!\", \"Runs small\"), so one-line reviews work too"],
     ["Size", "64-dim embedding, 64 recurrent units, dropout 0.3, Dense(3) softmax"],
     ["Training", `Adam (lr ${s?.learning_rate ?? 0.001}, clipnorm 1.0), batch ${s?.batch_size ?? 64}, up to ${s?.max_epochs ?? 15} epochs`],
-    ["Imbalance", "class weights (Negative and Neutral reviews count more in the loss)"],
+    ["Imbalance", "softened class weights (square root of balanced): Negative and Neutral count more in the loss, but mild praise is not pushed into Neutral"],
     ["Model choice", "early stopping on validation macro F1, patience 3; test set used once at the end"],
   ];
   return (

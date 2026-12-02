@@ -34,7 +34,8 @@ export function Links() {
           Everything needed to check or re-run Part B. Metrics as JSON: <a className="text-brand underline" href={PART_B_FILES.metrics}>{PART_B_FILES.metrics}</a>.
         </SectionHeader>
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {ITEMS.map(({ id, title, text, icon: Icon, url, action, download }) => (
+          {/* the LinkedIn card only appears once PART_B.linkedinPostUrl is filled in (no "Coming soon" for it) */}
+          {ITEMS.filter((it) => it.id !== "linkedin" || it.url).map(({ id, title, text, icon: Icon, url, action, download }) => (
             <li key={id} className="card card-hover flex flex-col p-5">
               <span className="icon-tile size-10">
                 <Icon className="size-5" aria-hidden="true" />

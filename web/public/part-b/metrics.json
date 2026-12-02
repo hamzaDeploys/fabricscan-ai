@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-02T05:16:01+00:00",
+  "created": "2026-12-02T06:06:58+00:00",
   "dataset": {
     "source": "Kaggle nicapotato/womens-ecommerce-clothing-reviews (CC0: Public Domain)",
     "total": 22636,
@@ -60,10 +60,11 @@
     "patience": 3,
     "early_stopping": "best validation macro F1",
     "class_weights": {
-      "0": 3.189384151593454,
-      "1": 2.666576649563417,
-      "2": 0.4326293959574717
+      "0": 1.7858846971720916,
+      "1": 1.632965599626464,
+      "2": 0.6577456924659193
     },
+    "class_weight_mode": "sqrt",
     "seed": 42,
     "test_oov_rate": 0.00867717372055959,
     "mask_padding": true,
@@ -83,179 +84,170 @@
       "name": "Simple RNN",
       "params": 487747,
       "recurrent_params": 8256,
-      "epochs_run": 6,
-      "best_epoch": 3,
-      "best_val_macro_f1": 0.5828562398555747,
-      "train_seconds": 66.9,
+      "epochs_run": 5,
+      "best_epoch": 2,
+      "best_val_macro_f1": 0.5960215026670932,
+      "train_seconds": 146.5,
       "history": [
         {
           "epoch": 1,
-          "loss": 0.9064151048660278,
-          "accuracy": 0.6811936497688293,
-          "val_loss": 0.653080940246582,
-          "val_accuracy": 0.7611093521118164,
-          "val_macro_f1": 0.5698320038614284,
-          "seconds": 14.4
+          "loss": 0.6815078258514404,
+          "accuracy": 0.7833102941513062,
+          "val_loss": 0.5178282856941223,
+          "val_accuracy": 0.7960920333862305,
+          "val_macro_f1": 0.5690956755995428,
+          "seconds": 34.3
         },
         {
           "epoch": 2,
-          "loss": 0.7271119356155396,
-          "accuracy": 0.7911757826805115,
-          "val_loss": 0.6288415193557739,
-          "val_accuracy": 0.754963755607605,
-          "val_macro_f1": 0.566111345725714,
-          "seconds": 10.0
+          "loss": 0.5362954139709473,
+          "accuracy": 0.8276339173316956,
+          "val_loss": 0.5041425228118896,
+          "val_accuracy": 0.8060195446014404,
+          "val_macro_f1": 0.5960215026670932,
+          "seconds": 25.2
         },
         {
           "epoch": 3,
-          "loss": 0.6012634038925171,
-          "accuracy": 0.8234817385673523,
-          "val_loss": 0.5804735422134399,
-          "val_accuracy": 0.7842735648155212,
-          "val_macro_f1": 0.5828562398555747,
-          "seconds": 10.0
+          "loss": 0.4829553961753845,
+          "accuracy": 0.8498464226722717,
+          "val_loss": 0.5299258232116699,
+          "val_accuracy": 0.8028679490089417,
+          "val_macro_f1": 0.5862802776026111,
+          "seconds": 25.3
         },
         {
           "epoch": 4,
-          "loss": 0.4732533097267151,
-          "accuracy": 0.8579482436180115,
-          "val_loss": 0.6404770612716675,
-          "val_accuracy": 0.7776552438735962,
-          "val_macro_f1": 0.5796730863375749,
-          "seconds": 9.4
+          "loss": 0.42394015192985535,
+          "accuracy": 0.8669277429580688,
+          "val_loss": 0.5486131906509399,
+          "val_accuracy": 0.7965647578239441,
+          "val_macro_f1": 0.5818086646184607,
+          "seconds": 25.5
         },
         {
           "epoch": 5,
-          "loss": 0.3875371217727661,
-          "accuracy": 0.8793167471885681,
-          "val_loss": 0.714336097240448,
-          "val_accuracy": 0.7685155868530273,
-          "val_macro_f1": 0.5727267943306322,
-          "seconds": 9.4
-        },
-        {
-          "epoch": 6,
-          "loss": 0.327199786901474,
-          "accuracy": 0.8961955308914185,
-          "val_loss": 0.7422649264335632,
-          "val_accuracy": 0.7675701379776001,
-          "val_macro_f1": 0.5678842766158404,
-          "seconds": 9.8
+          "loss": 0.3518448770046234,
+          "accuracy": 0.8917057514190674,
+          "val_loss": 0.6020450592041016,
+          "val_accuracy": 0.7930980324745178,
+          "val_macro_f1": 0.5649958521205055,
+          "seconds": 26.0
         }
       ],
       "onnx_check": {
-        "max_abs_diff": 9.715557098388672e-06,
+        "max_abs_diff": 4.112720489501953e-06,
         "argmax_agreement": 1.0
       },
-      "latency_ms_per_review": 3.17,
+      "latency_ms_per_review": 10.08,
       "onnx_kb": 1919.0,
       "test": {
-        "accuracy": 0.7850412249705536,
-        "macro_f1": 0.5441360552200871,
+        "accuracy": 0.8041813898704359,
+        "macro_f1": 0.5921171901154154,
         "per_class": {
           "negative": {
-            "precision": 0.42355889724310775,
-            "recall": 0.476056338028169,
-            "f1": 0.44827586206896547,
+            "precision": 0.4446494464944649,
+            "recall": 0.6788732394366197,
+            "f1": 0.5373467112597546,
             "support": 355
           },
           "neutral": {
-            "precision": 0.2891246684350133,
-            "recall": 0.25707547169811323,
-            "f1": 0.27215980024968794,
+            "precision": 0.36503067484662577,
+            "recall": 0.2806603773584906,
+            "f1": 0.31733333333333336,
             "support": 424
           },
           "positive": {
-            "precision": 0.9114503816793893,
-            "recall": 0.9124952235384027,
-            "f1": 0.9119725033416078,
+            "precision": 0.9378955696202531,
+            "recall": 0.9059992357661445,
+            "f1": 0.9216715257531584,
             "support": 2617
           }
         },
         "confusion_matrix": [
           [
-            169,
-            126,
-            60
+            241,
+            76,
+            38
           ],
           [
-            143,
-            109,
-            172
+            186,
+            119,
+            119
           ],
           [
-            87,
-            142,
-            2388
+            115,
+            131,
+            2371
           ]
         ],
         "by_length": [
           {
             "bucket": "short (< 40 words)",
             "n": 912,
-            "accuracy": 0.8278508771929824,
-            "macro_f1": 0.5539342765772874
+            "accuracy": 0.8574561403508771,
+            "macro_f1": 0.61675163585597
           },
           {
             "bucket": "medium (40-79 words)",
             "n": 1317,
-            "accuracy": 0.7805618830675778,
-            "macro_f1": 0.5516476577838151
+            "accuracy": 0.8048595292331056,
+            "macro_f1": 0.5979724622581767
           },
           {
             "bucket": "long (80+ words)",
             "n": 1167,
-            "accuracy": 0.7566409597257926,
-            "macro_f1": 0.5269567186745489
+            "accuracy": 0.7617823479005998,
+            "macro_f1": 0.5679072218392417
           }
         ]
       },
       "test_titles": {
-        "accuracy": 0.7736233854520734,
-        "macro_f1": 0.5872156202189631,
+        "accuracy": 0.8042148198504419,
+        "macro_f1": 0.5986612382491031,
         "per_class": {
           "negative": {
-            "precision": 0.4419889502762431,
-            "recall": 0.5194805194805194,
-            "f1": 0.4776119402985074,
+            "precision": 0.49258160237388726,
+            "recall": 0.538961038961039,
+            "f1": 0.5147286821705427,
             "support": 308
           },
           "neutral": {
-            "precision": 0.3346613545816733,
-            "recall": 0.46153846153846156,
-            "f1": 0.3879907621247113,
+            "precision": 0.37900874635568516,
+            "recall": 0.35714285714285715,
+            "f1": 0.3677510608203678,
             "support": 364
           },
           "positive": {
-            "precision": 0.9374398460057748,
-            "recall": 0.8581497797356828,
-            "f1": 0.8960441582336707,
+            "precision": 0.9151193633952255,
+            "recall": 0.9118942731277533,
+            "f1": 0.913503971756399,
             "support": 2270
           }
         },
         "confusion_matrix": [
           [
-            160,
-            106,
-            42
+            166,
+            81,
+            61
           ],
           [
-            108,
-            168,
-            88
+            103,
+            130,
+            131
           ],
           [
-            94,
-            228,
-            1948
+            68,
+            132,
+            2070
           ]
         ],
         "by_length": [
           {
             "bucket": "short (< 40 words)",
             "n": 2942,
-            "accuracy": 0.7736233854520734,
-            "macro_f1": 0.5872156202189631
+            "accuracy": 0.8042148198504419,
+            "macro_f1": 0.5986612382491031
           },
           {
             "bucket": "medium (40-79 words)",
@@ -268,6 +260,317 @@
             "n": 0,
             "accuracy": null,
             "macro_f1": null
+          }
+        ]
+      },
+      "handwritten": {
+        "correct": 24,
+        "total": 30,
+        "per_class_correct": {
+          "negative": 9,
+          "neutral": 8,
+          "positive": 7
+        },
+        "predictions": [
+          {
+            "text": "Fabric was good, like the design, price range was quite good",
+            "label": "positive",
+            "predicted": "negative",
+            "probs": [
+              0.489,
+              0.4109,
+              0.1002
+            ]
+          },
+          {
+            "text": "I love this dress",
+            "label": "positive",
+            "predicted": "positive",
+            "probs": [
+              0.0102,
+              0.0355,
+              0.9543
+            ]
+          },
+          {
+            "text": "The fabric is soft and comfortable",
+            "label": "positive",
+            "predicted": "positive",
+            "probs": [
+              0.0141,
+              0.0765,
+              0.9093
+            ]
+          },
+          {
+            "text": "Good quality, fits well",
+            "label": "positive",
+            "predicted": "positive",
+            "probs": [
+              0.1492,
+              0.3095,
+              0.5413
+            ]
+          },
+          {
+            "text": "Very nice quality",
+            "label": "positive",
+            "predicted": "neutral",
+            "probs": [
+              0.2187,
+              0.4272,
+              0.3541
+            ]
+          },
+          {
+            "text": "Amazing! Excellent product",
+            "label": "positive",
+            "predicted": "positive",
+            "probs": [
+              0.0046,
+              0.0244,
+              0.971
+            ]
+          },
+          {
+            "text": "Nice shirt, I like the color",
+            "label": "positive",
+            "predicted": "neutral",
+            "probs": [
+              0.1382,
+              0.4324,
+              0.4294
+            ]
+          },
+          {
+            "text": "Fits perfectly and looks great",
+            "label": "positive",
+            "predicted": "positive",
+            "probs": [
+              0.0055,
+              0.0324,
+              0.9621
+            ]
+          },
+          {
+            "text": "Good",
+            "label": "positive",
+            "predicted": "positive",
+            "probs": [
+              0.1772,
+              0.2745,
+              0.5483
+            ]
+          },
+          {
+            "text": "Really happy with this purchase",
+            "label": "positive",
+            "predicted": "positive",
+            "probs": [
+              0.0083,
+              0.0311,
+              0.9607
+            ]
+          },
+          {
+            "text": "It's okay",
+            "label": "neutral",
+            "predicted": "neutral",
+            "probs": [
+              0.4463,
+              0.4844,
+              0.0693
+            ]
+          },
+          {
+            "text": "Average quality, nothing special",
+            "label": "neutral",
+            "predicted": "neutral",
+            "probs": [
+              0.4488,
+              0.498,
+              0.0532
+            ]
+          },
+          {
+            "text": "It fits well but the color is dull",
+            "label": "neutral",
+            "predicted": "neutral",
+            "probs": [
+              0.2983,
+              0.6365,
+              0.0652
+            ]
+          },
+          {
+            "text": "Nice design but the fabric is a bit thin",
+            "label": "neutral",
+            "predicted": "neutral",
+            "probs": [
+              0.4398,
+              0.5294,
+              0.0308
+            ]
+          },
+          {
+            "text": "Not bad, not great",
+            "label": "neutral",
+            "predicted": "negative",
+            "probs": [
+              0.5963,
+              0.3841,
+              0.0196
+            ]
+          },
+          {
+            "text": "The color is pretty but it runs large",
+            "label": "neutral",
+            "predicted": "neutral",
+            "probs": [
+              0.1153,
+              0.7326,
+              0.1522
+            ]
+          },
+          {
+            "text": "It is fine for the price",
+            "label": "neutral",
+            "predicted": "neutral",
+            "probs": [
+              0.0824,
+              0.53,
+              0.3876
+            ]
+          },
+          {
+            "text": "Cute top but the sleeves are too long",
+            "label": "neutral",
+            "predicted": "neutral",
+            "probs": [
+              0.1719,
+              0.7787,
+              0.0493
+            ]
+          },
+          {
+            "text": "Decent, but I expected better quality",
+            "label": "neutral",
+            "predicted": "positive",
+            "probs": [
+              0.0484,
+              0.1812,
+              0.7704
+            ]
+          },
+          {
+            "text": "The dress is nice, but it wrinkles easily",
+            "label": "neutral",
+            "predicted": "neutral",
+            "probs": [
+              0.256,
+              0.615,
+              0.129
+            ]
+          },
+          {
+            "text": "This is the worst shirt I have ever bought",
+            "label": "negative",
+            "predicted": "negative",
+            "probs": [
+              0.4674,
+              0.4248,
+              0.1077
+            ]
+          },
+          {
+            "text": "Terrible",
+            "label": "negative",
+            "predicted": "negative",
+            "probs": [
+              0.7397,
+              0.2355,
+              0.0247
+            ]
+          },
+          {
+            "text": "I hate it",
+            "label": "negative",
+            "predicted": "neutral",
+            "probs": [
+              0.3359,
+              0.3806,
+              0.2835
+            ]
+          },
+          {
+            "text": "Waste of money",
+            "label": "negative",
+            "predicted": "negative",
+            "probs": [
+              0.8439,
+              0.1406,
+              0.0156
+            ]
+          },
+          {
+            "text": "Poor stitching and the color faded",
+            "label": "negative",
+            "predicted": "negative",
+            "probs": [
+              0.7568,
+              0.239,
+              0.0042
+            ]
+          },
+          {
+            "text": "The fabric ripped after one wash, very disappointed",
+            "label": "negative",
+            "predicted": "negative",
+            "probs": [
+              0.9046,
+              0.0939,
+              0.0015
+            ]
+          },
+          {
+            "text": "It looks cheap and fits badly, returning it",
+            "label": "negative",
+            "predicted": "negative",
+            "probs": [
+              0.6261,
+              0.3657,
+              0.0082
+            ]
+          },
+          {
+            "text": "Bad",
+            "label": "negative",
+            "predicted": "negative",
+            "probs": [
+              0.5462,
+              0.4008,
+              0.053
+            ]
+          },
+          {
+            "text": "Not good at all",
+            "label": "negative",
+            "predicted": "negative",
+            "probs": [
+              0.619,
+              0.2934,
+              0.0876
+            ]
+          },
+          {
+            "text": "Horrible quality, do not buy",
+            "label": "negative",
+            "predicted": "negative",
+            "probs": [
+              0.7347,
+              0.2527,
+              0.0126
+            ]
           }
         ]
       }
@@ -277,197 +580,206 @@
       "name": "LSTM",
       "params": 512515,
       "recurrent_params": 33024,
-      "epochs_run": 8,
-      "best_epoch": 5,
-      "best_val_macro_f1": 0.6151875157076862,
-      "train_seconds": 332.4,
+      "epochs_run": 9,
+      "best_epoch": 6,
+      "best_val_macro_f1": 0.6333891774188417,
+      "train_seconds": 667.4,
       "history": [
         {
           "epoch": 1,
-          "loss": 0.8507786393165588,
-          "accuracy": 0.7058704495429993,
-          "val_loss": 0.6116718649864197,
-          "val_accuracy": 0.7691459059715271,
-          "val_macro_f1": 0.5756516596380088,
-          "seconds": 34.3
+          "loss": 0.6586734652519226,
+          "accuracy": 0.7849306464195251,
+          "val_loss": 0.49899542331695557,
+          "val_accuracy": 0.8019225001335144,
+          "val_macro_f1": 0.5839033149703783,
+          "seconds": 55.1
         },
         {
           "epoch": 2,
-          "loss": 0.697498619556427,
-          "accuracy": 0.7864159345626831,
-          "val_loss": 0.6127750873565674,
-          "val_accuracy": 0.7554364800453186,
-          "val_macro_f1": 0.5967532961436888,
-          "seconds": 34.8
+          "loss": 0.5313206315040588,
+          "accuracy": 0.8166289925575256,
+          "val_loss": 0.4938723146915436,
+          "val_accuracy": 0.7927828431129456,
+          "val_macro_f1": 0.6157874723752274,
+          "seconds": 77.7
         },
         {
           "epoch": 3,
-          "loss": 0.6147081851959229,
-          "accuracy": 0.8028896450996399,
-          "val_loss": 0.587261438369751,
-          "val_accuracy": 0.7711944580078125,
-          "val_macro_f1": 0.6074628429349693,
-          "seconds": 35.8
+          "loss": 0.4676975607872009,
+          "accuracy": 0.8395503759384155,
+          "val_loss": 0.5156791806221008,
+          "val_accuracy": 0.803970992565155,
+          "val_macro_f1": 0.6161755726421428,
+          "seconds": 76.6
         },
         {
           "epoch": 4,
-          "loss": 0.5462646484375,
-          "accuracy": 0.8232792019844055,
-          "val_loss": 0.6544135808944702,
-          "val_accuracy": 0.7581153512001038,
-          "val_macro_f1": 0.5910094377289389,
-          "seconds": 45.8
+          "loss": 0.4197956323623657,
+          "accuracy": 0.8559227585792542,
+          "val_loss": 0.5219519734382629,
+          "val_accuracy": 0.8069649934768677,
+          "val_macro_f1": 0.6216556339697381,
+          "seconds": 70.6
         },
         {
           "epoch": 5,
-          "loss": 0.5047855377197266,
-          "accuracy": 0.8340141177177429,
-          "val_loss": 0.6203319430351257,
-          "val_accuracy": 0.7803340554237366,
-          "val_macro_f1": 0.6151875157076862,
-          "seconds": 25.0
+          "loss": 0.3811682164669037,
+          "accuracy": 0.8694257736206055,
+          "val_loss": 0.5261974334716797,
+          "val_accuracy": 0.8055468201637268,
+          "val_macro_f1": 0.6301255692849715,
+          "seconds": 70.5
         },
         {
           "epoch": 6,
-          "loss": 0.46640685200691223,
-          "accuracy": 0.8445802330970764,
-          "val_loss": 0.6921008825302124,
-          "val_accuracy": 0.7664670944213867,
-          "val_macro_f1": 0.603463917252052,
-          "seconds": 46.2
+          "loss": 0.3592914044857025,
+          "accuracy": 0.8768187165260315,
+          "val_loss": 0.5586589574813843,
+          "val_accuracy": 0.8090135455131531,
+          "val_macro_f1": 0.6333891774188417,
+          "seconds": 73.7
         },
         {
           "epoch": 7,
-          "loss": 0.44221243262290955,
-          "accuracy": 0.8566654324531555,
-          "val_loss": 0.6861158013343811,
-          "val_accuracy": 0.7704065442085266,
-          "val_macro_f1": 0.6068069949174026,
-          "seconds": 42.9
+          "loss": 0.3428216874599457,
+          "accuracy": 0.8826249837875366,
+          "val_loss": 0.5977747440338135,
+          "val_accuracy": 0.8142136931419373,
+          "val_macro_f1": 0.6315982426519731,
+          "seconds": 69.0
         },
         {
           "epoch": 8,
-          "loss": 0.4217636287212372,
-          "accuracy": 0.8597711324691772,
-          "val_loss": 0.6781317591667175,
-          "val_accuracy": 0.7833280563354492,
-          "val_macro_f1": 0.6081545178115929,
-          "seconds": 51.4
+          "loss": 0.3194759786128998,
+          "accuracy": 0.8915370106697083,
+          "val_loss": 0.6206452250480652,
+          "val_accuracy": 0.8044437170028687,
+          "val_macro_f1": 0.6219962439302464,
+          "seconds": 74.4
+        },
+        {
+          "epoch": 9,
+          "loss": 0.30453401803970337,
+          "accuracy": 0.8957904577255249,
+          "val_loss": 0.6530526876449585,
+          "val_accuracy": 0.8083832263946533,
+          "val_macro_f1": 0.6204003791400149,
+          "seconds": 71.5
         }
       ],
       "onnx_check": {
-        "max_abs_diff": 8.225440979003906e-06,
+        "max_abs_diff": 2.4437904357910156e-06,
         "argmax_agreement": 1.0
       },
-      "latency_ms_per_review": 4.41,
-      "onnx_kb": 2020.7,
+      "latency_ms_per_review": 11.78,
+      "onnx_kb": 2020.8,
       "test": {
-        "accuracy": 0.7950530035335689,
-        "macro_f1": 0.6054873737258178,
+        "accuracy": 0.8015312131919906,
+        "macro_f1": 0.6091095066164895,
         "per_class": {
           "negative": {
-            "precision": 0.48444444444444446,
-            "recall": 0.6140845070422535,
-            "f1": 0.5416149068322982,
+            "precision": 0.49676025917926564,
+            "recall": 0.647887323943662,
+            "f1": 0.5623471882640587,
             "support": 355
           },
           "neutral": {
-            "precision": 0.34913793103448276,
-            "recall": 0.38207547169811323,
-            "f1": 0.36486486486486486,
+            "precision": 0.3448275862068966,
+            "recall": 0.35377358490566035,
+            "f1": 0.3492433061699651,
             "support": 424
           },
           "positive": {
-            "precision": 0.934730056406124,
-            "recall": 0.8865112724493696,
-            "f1": 0.9099823494802902,
+            "precision": 0.9375500400320256,
+            "recall": 0.8949178448605273,
+            "f1": 0.9157380254154448,
             "support": 2617
           }
         },
         "confusion_matrix": [
           [
-            218,
-            97,
-            40
+            230,
+            89,
+            36
           ],
           [
-            140,
-            162,
-            122
+            154,
+            150,
+            120
           ],
           [
-            92,
-            205,
-            2320
+            79,
+            196,
+            2342
           ]
         ],
         "by_length": [
           {
             "bucket": "short (< 40 words)",
             "n": 912,
-            "accuracy": 0.8289473684210527,
-            "macro_f1": 0.6070872187272268
+            "accuracy": 0.8497807017543859,
+            "macro_f1": 0.6282579651622422
           },
           {
             "bucket": "medium (40-79 words)",
             "n": 1317,
-            "accuracy": 0.7896735003796507,
-            "macro_f1": 0.6025066546468719
+            "accuracy": 0.7957479119210327,
+            "macro_f1": 0.6013202890774009
           },
           {
             "bucket": "long (80+ words)",
             "n": 1167,
-            "accuracy": 0.7746358183376179,
-            "macro_f1": 0.6064964992470123
+            "accuracy": 0.7703513281919452,
+            "macro_f1": 0.6049347650794532
           }
         ]
       },
       "test_titles": {
-        "accuracy": 0.7467709041468389,
-        "macro_f1": 0.5726785854641183,
+        "accuracy": 0.7875594833446635,
+        "macro_f1": 0.5856125262837445,
         "per_class": {
           "negative": {
-            "precision": 0.3911290322580645,
-            "recall": 0.6298701298701299,
-            "f1": 0.48258706467661694,
+            "precision": 0.44559585492227977,
+            "recall": 0.5584415584415584,
+            "f1": 0.4956772334293948,
             "support": 308
           },
           "neutral": {
-            "precision": 0.30648330058939094,
-            "recall": 0.42857142857142855,
-            "f1": 0.35738831615120276,
+            "precision": 0.3358208955223881,
+            "recall": 0.3708791208791209,
+            "f1": 0.35248041775456923,
             "support": 364
           },
           "positive": {
-            "precision": 0.9535363964894166,
-            "recall": 0.8136563876651982,
-            "f1": 0.8780603755645353,
+            "precision": 0.9331476323119777,
+            "recall": 0.8854625550660793,
+            "f1": 0.9086799276672693,
             "support": 2270
           }
         },
         "confusion_matrix": [
           [
-            194,
+            172,
+            90,
+            46
+          ],
+          [
+            131,
+            135,
+            98
+          ],
+          [
             83,
-            31
-          ],
-          [
-            149,
-            156,
-            59
-          ],
-          [
-            153,
-            270,
-            1847
+            177,
+            2010
           ]
         ],
         "by_length": [
           {
             "bucket": "short (< 40 words)",
             "n": 2942,
-            "accuracy": 0.7467709041468389,
-            "macro_f1": 0.5726785854641183
+            "accuracy": 0.7875594833446635,
+            "macro_f1": 0.5856125262837445
           },
           {
             "bucket": "medium (40-79 words)",
@@ -480,6 +792,317 @@
             "n": 0,
             "accuracy": null,
             "macro_f1": null
+          }
+        ]
+      },
+      "handwritten": {
+        "correct": 25,
+        "total": 30,
+        "per_class_correct": {
+          "negative": 10,
+          "neutral": 6,
+          "positive": 9
+        },
+        "predictions": [
+          {
+            "text": "Fabric was good, like the design, price range was quite good",
+            "label": "positive",
+            "predicted": "neutral",
+            "probs": [
+              0.4318,
+              0.4759,
+              0.0923
+            ]
+          },
+          {
+            "text": "I love this dress",
+            "label": "positive",
+            "predicted": "positive",
+            "probs": [
+              0.0007,
+              0.0102,
+              0.9891
+            ]
+          },
+          {
+            "text": "The fabric is soft and comfortable",
+            "label": "positive",
+            "predicted": "positive",
+            "probs": [
+              0.0104,
+              0.0402,
+              0.9493
+            ]
+          },
+          {
+            "text": "Good quality, fits well",
+            "label": "positive",
+            "predicted": "positive",
+            "probs": [
+              0.2178,
+              0.3499,
+              0.4323
+            ]
+          },
+          {
+            "text": "Very nice quality",
+            "label": "positive",
+            "predicted": "positive",
+            "probs": [
+              0.1677,
+              0.3562,
+              0.4761
+            ]
+          },
+          {
+            "text": "Amazing! Excellent product",
+            "label": "positive",
+            "predicted": "positive",
+            "probs": [
+              0.0001,
+              0.0025,
+              0.9975
+            ]
+          },
+          {
+            "text": "Nice shirt, I like the color",
+            "label": "positive",
+            "predicted": "positive",
+            "probs": [
+              0.0463,
+              0.4055,
+              0.5482
+            ]
+          },
+          {
+            "text": "Fits perfectly and looks great",
+            "label": "positive",
+            "predicted": "positive",
+            "probs": [
+              0.0,
+              0.0003,
+              0.9997
+            ]
+          },
+          {
+            "text": "Good",
+            "label": "positive",
+            "predicted": "positive",
+            "probs": [
+              0.0766,
+              0.1659,
+              0.7575
+            ]
+          },
+          {
+            "text": "Really happy with this purchase",
+            "label": "positive",
+            "predicted": "positive",
+            "probs": [
+              0.0001,
+              0.001,
+              0.999
+            ]
+          },
+          {
+            "text": "It's okay",
+            "label": "neutral",
+            "predicted": "neutral",
+            "probs": [
+              0.2789,
+              0.6399,
+              0.0812
+            ]
+          },
+          {
+            "text": "Average quality, nothing special",
+            "label": "neutral",
+            "predicted": "neutral",
+            "probs": [
+              0.1198,
+              0.7938,
+              0.0864
+            ]
+          },
+          {
+            "text": "It fits well but the color is dull",
+            "label": "neutral",
+            "predicted": "negative",
+            "probs": [
+              0.6789,
+              0.2738,
+              0.0473
+            ]
+          },
+          {
+            "text": "Nice design but the fabric is a bit thin",
+            "label": "neutral",
+            "predicted": "neutral",
+            "probs": [
+              0.0973,
+              0.6486,
+              0.254
+            ]
+          },
+          {
+            "text": "Not bad, not great",
+            "label": "neutral",
+            "predicted": "negative",
+            "probs": [
+              0.8642,
+              0.1311,
+              0.0047
+            ]
+          },
+          {
+            "text": "The color is pretty but it runs large",
+            "label": "neutral",
+            "predicted": "neutral",
+            "probs": [
+              0.123,
+              0.6108,
+              0.2662
+            ]
+          },
+          {
+            "text": "It is fine for the price",
+            "label": "neutral",
+            "predicted": "positive",
+            "probs": [
+              0.0332,
+              0.1935,
+              0.7733
+            ]
+          },
+          {
+            "text": "Cute top but the sleeves are too long",
+            "label": "neutral",
+            "predicted": "neutral",
+            "probs": [
+              0.0836,
+              0.776,
+              0.1405
+            ]
+          },
+          {
+            "text": "Decent, but I expected better quality",
+            "label": "neutral",
+            "predicted": "positive",
+            "probs": [
+              0.0062,
+              0.0568,
+              0.937
+            ]
+          },
+          {
+            "text": "The dress is nice, but it wrinkles easily",
+            "label": "neutral",
+            "predicted": "neutral",
+            "probs": [
+              0.4331,
+              0.4419,
+              0.125
+            ]
+          },
+          {
+            "text": "This is the worst shirt I have ever bought",
+            "label": "negative",
+            "predicted": "negative",
+            "probs": [
+              0.9814,
+              0.0166,
+              0.0021
+            ]
+          },
+          {
+            "text": "Terrible",
+            "label": "negative",
+            "predicted": "negative",
+            "probs": [
+              0.9673,
+              0.0304,
+              0.0023
+            ]
+          },
+          {
+            "text": "I hate it",
+            "label": "negative",
+            "predicted": "negative",
+            "probs": [
+              0.5183,
+              0.4272,
+              0.0544
+            ]
+          },
+          {
+            "text": "Waste of money",
+            "label": "negative",
+            "predicted": "negative",
+            "probs": [
+              0.8192,
+              0.0222,
+              0.1586
+            ]
+          },
+          {
+            "text": "Poor stitching and the color faded",
+            "label": "negative",
+            "predicted": "negative",
+            "probs": [
+              0.9121,
+              0.0842,
+              0.0037
+            ]
+          },
+          {
+            "text": "The fabric ripped after one wash, very disappointed",
+            "label": "negative",
+            "predicted": "negative",
+            "probs": [
+              0.9001,
+              0.0937,
+              0.0062
+            ]
+          },
+          {
+            "text": "It looks cheap and fits badly, returning it",
+            "label": "negative",
+            "predicted": "negative",
+            "probs": [
+              0.5795,
+              0.3998,
+              0.0207
+            ]
+          },
+          {
+            "text": "Bad",
+            "label": "negative",
+            "predicted": "negative",
+            "probs": [
+              0.6168,
+              0.3528,
+              0.0304
+            ]
+          },
+          {
+            "text": "Not good at all",
+            "label": "negative",
+            "predicted": "negative",
+            "probs": [
+              0.8082,
+              0.1528,
+              0.039
+            ]
+          },
+          {
+            "text": "Horrible quality, do not buy",
+            "label": "negative",
+            "predicted": "negative",
+            "probs": [
+              0.9908,
+              0.0086,
+              0.0006
+            ]
           }
         ]
       }
@@ -487,11 +1110,11 @@
   },
   "comparison": {
     "winner": "lstm",
-    "macro_f1_gain": 0.06135131850573072,
-    "accuracy_gain": 0.010011778563015272,
-    "both_right": 2441,
-    "only_lstm_right": 259,
-    "only_rnn_right": 225,
-    "both_wrong": 471
+    "macro_f1_gain": 0.016992316501074134,
+    "accuracy_gain": -0.0026501766784452485,
+    "both_right": 2524,
+    "only_lstm_right": 198,
+    "only_rnn_right": 207,
+    "both_wrong": 467
   }
 }

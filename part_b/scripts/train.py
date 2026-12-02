@@ -57,9 +57,25 @@ def set_seed(seed: int) -> None:
     keras.utils.set_random_seed(seed)
 
 
-def class_weights(y: np.ndarray) -> dict[int, float]:
+def class_weights(y: np.ndarray, mode: str = "sqrt") -> dict[int, float]:
+    """balanced: n / (k * count), every class weighs the same in total. sqrt: the square root of that, a softer
+    correction. Fully balanced weights (Positive 0.43 vs Neutral 2.67) pushed mildly positive texts ("good", "like
+    the design") into Neutral / Negative, so the softer version is the default. none: all 1."""
     counts = np.bincount(y, minlength=config.NUM_CLASSES)
-    return {i: float(len(y) / (config.NUM_CLASSES * c)) for i, c in enumerate(counts)}
+    balanced = len(y) / (config.NUM_CLASSES * counts)
+    w = {"balanced": balanced, "sqrt": np.sqrt(balanced), "none": np.ones_like(balanced)}[mode]
+    return {i: float(v) for i, v in enumerate(w)}
+
+
+def read_handwritten() -> list[dict]:
+    """30 everyday sentences written by the author (10 per class), a check on text unlike the dataset's reviews."""
+    import csv
+
+    path = config.DATA_DIR / "handwritten.csv"
+    if not path.is_file():
+        return []
+    with open(path, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
 
 
 def train_one(kind: str, enc: Encoder, data: dict, args) -> tuple[object, dict]:
@@ -106,7 +122,7 @@ def train_one(kind: str, enc: Encoder, data: dict, args) -> tuple[object, dict]:
     cb = BestValF1()
     t0 = time.perf_counter()
     model.fit(x_tr, y_tr, validation_data=(x_va, y_va), epochs=args.epochs, batch_size=args.batch_size,
-              class_weight=class_weights(y_tr), callbacks=[cb], verbose=0, shuffle=True)
+              class_weight=class_weights(y_tr, args.class_weights), callbacks=[cb], verbose=0, shuffle=True)
     info = {
         "kind": kind,
         "name": config.MODEL_NAMES[kind],
@@ -273,6 +289,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--patience", type=int, default=3)
     p.add_argument("--batch-size", type=int, default=64)
     p.add_argument("--lr", type=float, default=1e-3)
+    p.add_argument("--class-weights", choices=["sqrt", "balanced", "none"], default="sqrt")
     p.add_argument("--seed", type=int, default=config.SEED)
     p.add_argument("--no-web", action="store_true")
     args = p.parse_args(argv)
@@ -291,6 +308,8 @@ def main(argv: list[str] | None = None) -> int:
             "val": encode(splits["val"] + title_rows(splits["val"])),
             "test": encode(splits["test"])}
     test_titles = title_rows(splits["test"])
+    handwritten = read_handwritten()
+    y_hw = label_ids(handwritten) if handwritten else None
     x_tt, y_tt = encode(test_titles)
     words_tt = np.array([len(tokenize(r["text"])) for r in test_titles])
     x_te, y_te = data["test"]
@@ -306,7 +325,8 @@ def main(argv: list[str] | None = None) -> int:
         "settings": {"vocab_size": enc.vocab_size, "max_len": config.MAX_LEN, "embed_dim": 64, "units": 64,
                      "dropout": 0.3, "optimizer": "Adam", "learning_rate": args.lr, "clipnorm": 1.0,
                      "batch_size": args.batch_size, "max_epochs": args.epochs, "patience": args.patience,
-                     "early_stopping": "best validation macro F1", "class_weights": class_weights(data["train"][1]),
+                     "early_stopping": "best validation macro F1", "class_weights": class_weights(data["train"][1], args.class_weights),
+                     "class_weight_mode": args.class_weights,
                      "seed": args.seed, "test_oov_rate": oov, "mask_padding": True,
                      "train_examples": {"reviews": len(splits["train"]), "titles": len(title_rows(splits["train"]))},
                      "val_examples": {"reviews": len(splits["val"]), "titles": len(title_rows(splits["val"]))},
@@ -333,6 +353,17 @@ def main(argv: list[str] | None = None) -> int:
         info["onnx_kb"] = round(onnx_path.stat().st_size / 1024, 1)
         info["test"] = summarize(y_te, p_onnx.argmax(1), words_te)
         info["test_titles"] = summarize(y_tt, pt_onnx.argmax(1), words_tt)
+        if handwritten:
+            ph = onnx_probs(session, enc.encode_many(r["text"] for r in handwritten))
+            info["handwritten"] = {
+                "correct": int((ph.argmax(1) == y_hw).sum()), "total": len(handwritten),
+                "per_class_correct": {c: int(((ph.argmax(1) == y_hw) & (y_hw == i)).sum())
+                                      for i, c in enumerate(config.CLASS_NAMES)},
+                "predictions": [{"text": r["text"], "label": r["label"],
+                                 "predicted": config.CLASS_NAMES[int(q.argmax())],
+                                 "probs": [round(float(v), 4) for v in q]} for r, q in zip(handwritten, ph)],
+            }
+            print(f"  hand-written check: {info['handwritten']['correct']}/{len(handwritten)} correct")
         preds[kind], probs[kind] = p_onnx.argmax(1), p_onnx
         metrics["models"][kind] = info
         t = info["test"]

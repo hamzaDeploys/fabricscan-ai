@@ -29,7 +29,7 @@ function ModelCard({ m, win }: { m: ModelResult; win: boolean }) {
         </div>
         {win && (
           <span className="chip shrink-0 border-brand/40 text-brand">
-            <Award className="size-3.5" aria-hidden="true" /> Better on test
+            <Award className="size-3.5" aria-hidden="true" /> Higher macro F1
           </span>
         )}
       </div>
@@ -70,8 +70,11 @@ export function Results() {
     <section id="results" className="scroll-mt-20 border-y border-line bg-surface-2/40 py-20 sm:py-24">
       <div className="container-page">
         <SectionHeader eyebrow="Results" title="LSTM vs Simple RNN on 3,396 unseen reviews">
-          The {MODEL_NAME[c.winner]} wins by {(c.macro_f1_gain * 100).toFixed(1)} points of macro F1 and {(c.accuracy_gain * 100).toFixed(1)} points of
-          accuracy. The gap is largest on long reviews ({pct(longL)} vs {pct(longR)} macro F1 for 80+ words), where the Simple RNN has to carry
+          The LSTM has the higher macro F1 ({pct(lstm.test.macro_f1)} vs {pct(rnn.test.macro_f1)});{" "}
+          {Math.abs(c.accuracy_gain) < 0.005
+            ? `overall accuracy is practically the same (${pct(lstm.test.accuracy)} vs ${pct(rnn.test.accuracy)}).`
+            : `accuracy is ${pct(lstm.test.accuracy)} vs ${pct(rnn.test.accuracy)}.`}{" "}
+          The clearest difference is on long reviews ({pct(longL)} vs {pct(longR)} macro F1 for 80+ words), where the Simple RNN has to carry
           information across many steps and its gradients fade.
           {rnn.test_titles && lstm.test_titles && (
             <>
