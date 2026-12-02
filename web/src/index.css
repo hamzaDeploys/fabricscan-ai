@@ -95,6 +95,12 @@
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
   }
+  /* phones: the navbar has a second row with the Part A / Part B tabs */
+  @media (max-width: 639px) {
+    html {
+      scroll-padding-top: 7.5rem;
+    }
+  }
   body {
     background: var(--surface);
     color: var(--ink);

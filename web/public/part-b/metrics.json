@@ -1,0 +1,338 @@
+{
+  "created": "2026-12-02T04:44:16+00:00",
+  "dataset": {
+    "source": "Kaggle nicapotato/womens-ecommerce-clothing-reviews (CC0: Public Domain)",
+    "total": 22636,
+    "classes": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "splits": {
+      "train": {
+        "total": 15845,
+        "negative": 1659,
+        "neutral": 1976,
+        "positive": 12210
+      },
+      "val": {
+        "total": 3395,
+        "negative": 356,
+        "neutral": 423,
+        "positive": 2616
+      },
+      "test": {
+        "total": 3396,
+        "negative": 355,
+        "neutral": 424,
+        "positive": 2617
+      }
+    },
+    "words_per_review": {
+      "median": 62,
+      "p95": 106,
+      "max": 120
+    },
+    "ratings": {
+      "1": 821,
+      "2": 1549,
+      "3": 2823,
+      "4": 4908,
+      "5": 12535
+    }
+  },
+  "classes": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "settings": {
+    "vocab_size": 7490,
+    "max_len": 128,
+    "embed_dim": 64,
+    "units": 64,
+    "dropout": 0.3,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "clipnorm": 1.0,
+    "batch_size": 64,
+    "max_epochs": 15,
+    "patience": 3,
+    "early_stopping": "best validation macro F1",
+    "class_weights": {
+      "0": 3.1836447659232467,
+      "1": 2.6729082321187585,
+      "2": 0.4325689325689326
+    },
+    "seed": 42,
+    "test_oov_rate": 0.008675758662945378
+  },
+  "models": {
+    "rnn": {
+      "kind": "rnn",
+      "name": "Simple RNN",
+      "params": 487811,
+      "recurrent_params": 8256,
+      "epochs_run": 5,
+      "best_epoch": 2,
+      "best_val_macro_f1": 0.554981014539648,
+      "train_seconds": 46.5,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 1.0004621744155884,
+          "accuracy": 0.5635216236114502,
+          "val_loss": 0.8002920150756836,
+          "val_accuracy": 0.6765832304954529,
+          "val_macro_f1": 0.48662886224560614,
+          "seconds": 10.5
+        },
+        {
+          "epoch": 2,
+          "loss": 0.7099815607070923,
+          "accuracy": 0.7952035069465637,
+          "val_loss": 0.6117109060287476,
+          "val_accuracy": 0.7466862797737122,
+          "val_macro_f1": 0.554981014539648,
+          "seconds": 7.7
+        },
+        {
+          "epoch": 3,
+          "loss": 0.5810384750366211,
+          "accuracy": 0.8348374962806702,
+          "val_loss": 0.6079469323158264,
+          "val_accuracy": 0.7643593549728394,
+          "val_macro_f1": 0.5424470533111667,
+          "seconds": 8.6
+        },
+        {
+          "epoch": 4,
+          "loss": 0.3729683458805084,
+          "accuracy": 0.8850741386413574,
+          "val_loss": 0.6771414875984192,
+          "val_accuracy": 0.7508100271224976,
+          "val_macro_f1": 0.5369195526058271,
+          "seconds": 8.0
+        },
+        {
+          "epoch": 5,
+          "loss": 0.24789747595787048,
+          "accuracy": 0.9166929721832275,
+          "val_loss": 0.6933785080909729,
+          "val_accuracy": 0.7731958627700806,
+          "val_macro_f1": 0.5364794060159622,
+          "seconds": 8.4
+        }
+      ],
+      "onnx_check": {
+        "max_abs_diff": 1.0728836059570312e-06,
+        "argmax_agreement": 1.0
+      },
+      "latency_ms_per_review": 2.03,
+      "onnx_kb": 1914.8,
+      "test": {
+        "accuracy": 0.7329210836277974,
+        "macro_f1": 0.5470294993432673,
+        "per_class": {
+          "negative": {
+            "precision": 0.3700787401574803,
+            "recall": 0.5295774647887324,
+            "f1": 0.4356894553881807,
+            "support": 355
+          },
+          "neutral": {
+            "precision": 0.2717557251908397,
+            "recall": 0.419811320754717,
+            "f1": 0.329935125115848,
+            "support": 424
+          },
+          "positive": {
+            "precision": 0.9507389162561576,
+            "recall": 0.8112342376767291,
+            "f1": 0.8754639175257732,
+            "support": 2617
+          }
+        },
+        "confusion_matrix": [
+          [
+            188,
+            143,
+            24
+          ],
+          [
+            160,
+            178,
+            86
+          ],
+          [
+            160,
+            334,
+            2123
+          ]
+        ],
+        "by_length": [
+          {
+            "bucket": "short (< 40 words)",
+            "n": 912,
+            "accuracy": 0.8212719298245614,
+            "macro_f1": 0.58256170164864
+          },
+          {
+            "bucket": "medium (40-79 words)",
+            "n": 1317,
+            "accuracy": 0.7486712224753227,
+            "macro_f1": 0.5716885005197629
+          },
+          {
+            "bucket": "long (80+ words)",
+            "n": 1167,
+            "accuracy": 0.6461011139674379,
+            "macro_f1": 0.49141582643736365
+          }
+        ]
+      }
+    },
+    "lstm": {
+      "kind": "lstm",
+      "name": "LSTM",
+      "params": 512579,
+      "recurrent_params": 33024,
+      "epochs_run": 6,
+      "best_epoch": 3,
+      "best_val_macro_f1": 0.6151193369567385,
+      "train_seconds": 164.5,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 0.8704467415809631,
+          "accuracy": 0.6584411263465881,
+          "val_loss": 0.5493826270103455,
+          "val_accuracy": 0.7711340188980103,
+          "val_macro_f1": 0.5528049656346451,
+          "seconds": 30.9
+        },
+        {
+          "epoch": 2,
+          "loss": 0.6815652251243591,
+          "accuracy": 0.7997475266456604,
+          "val_loss": 0.6951727867126465,
+          "val_accuracy": 0.6942562460899353,
+          "val_macro_f1": 0.5462922499281375,
+          "seconds": 27.6
+        },
+        {
+          "epoch": 3,
+          "loss": 0.5877707004547119,
+          "accuracy": 0.8236036896705627,
+          "val_loss": 0.5617850422859192,
+          "val_accuracy": 0.7667157649993896,
+          "val_macro_f1": 0.6151193369567385,
+          "seconds": 22.9
+        },
+        {
+          "epoch": 4,
+          "loss": 0.5295013785362244,
+          "accuracy": 0.8299148082733154,
+          "val_loss": 0.580599844455719,
+          "val_accuracy": 0.7528718709945679,
+          "val_macro_f1": 0.5994899388995045,
+          "seconds": 25.2
+        },
+        {
+          "epoch": 5,
+          "loss": 0.4836542010307312,
+          "accuracy": 0.8519406914710999,
+          "val_loss": 0.5772514343261719,
+          "val_accuracy": 0.7690721750259399,
+          "val_macro_f1": 0.6117120128968924,
+          "seconds": 24.4
+        },
+        {
+          "epoch": 6,
+          "loss": 0.4099120795726776,
+          "accuracy": 0.8763647675514221,
+          "val_loss": 0.7083055377006531,
+          "val_accuracy": 0.7195876240730286,
+          "val_macro_f1": 0.5818879436440424,
+          "seconds": 26.0
+        }
+      ],
+      "onnx_check": {
+        "max_abs_diff": 3.516674041748047e-06,
+        "argmax_agreement": 1.0
+      },
+      "latency_ms_per_review": 0.25,
+      "onnx_kb": 2007.7,
+      "test": {
+        "accuracy": 0.7508833922261484,
+        "macro_f1": 0.5933099738944771,
+        "per_class": {
+          "negative": {
+            "precision": 0.49130434782608695,
+            "recall": 0.6366197183098592,
+            "f1": 0.5546012269938649,
+            "support": 355
+          },
+          "neutral": {
+            "precision": 0.2759103641456583,
+            "recall": 0.46462264150943394,
+            "f1": 0.3462214411247803,
+            "support": 424
+          },
+          "positive": {
+            "precision": 0.9572457245724573,
+            "recall": 0.8127627053878487,
+            "f1": 0.8791072535647861,
+            "support": 2617
+          }
+        },
+        "confusion_matrix": [
+          [
+            226,
+            106,
+            23
+          ],
+          [
+            155,
+            197,
+            72
+          ],
+          [
+            79,
+            411,
+            2127
+          ]
+        ],
+        "by_length": [
+          {
+            "bucket": "short (< 40 words)",
+            "n": 912,
+            "accuracy": 0.8015350877192983,
+            "macro_f1": 0.5884561836455565
+          },
+          {
+            "bucket": "medium (40-79 words)",
+            "n": 1317,
+            "accuracy": 0.7570235383447228,
+            "macro_f1": 0.6073314292261015
+          },
+          {
+            "bucket": "long (80+ words)",
+            "n": 1167,
+            "accuracy": 0.7043701799485861,
+            "macro_f1": 0.5732737480512192
+          }
+        ]
+      }
+    }
+  },
+  "comparison": {
+    "winner": "lstm",
+    "macro_f1_gain": 0.04628047455120987,
+    "accuracy_gain": 0.017962308598351018,
+    "both_right": 2243,
+    "only_lstm_right": 307,
+    "only_rnn_right": 246,
+    "both_wrong": 600
+  }
+}

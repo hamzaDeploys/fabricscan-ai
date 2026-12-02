@@ -1,0 +1,41 @@
+{
+  "source": "Kaggle nicapotato/womens-ecommerce-clothing-reviews (CC0: Public Domain)",
+  "total": 22636,
+  "classes": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "splits": {
+    "train": {
+      "total": 15845,
+      "negative": 1659,
+      "neutral": 1976,
+      "positive": 12210
+    },
+    "val": {
+      "total": 3395,
+      "negative": 356,
+      "neutral": 423,
+      "positive": 2616
+    },
+    "test": {
+      "total": 3396,
+      "negative": 355,
+      "neutral": 424,
+      "positive": 2617
+    }
+  },
+  "words_per_review": {
+    "median": 62,
+    "p95": 106,
+    "max": 120
+  },
+  "ratings": {
+    "1": 821,
+    "2": 1549,
+    "3": 2823,
+    "4": 4908,
+    "5": 12535
+  }
+}

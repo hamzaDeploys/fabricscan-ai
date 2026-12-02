@@ -41,3 +41,6 @@ desktop.ini
 
 # Training console output (contains local paths); the metrics are in results/metrics/.
 results/train_log.txt
+
+# Part B training console output (contains local paths); the numbers are in part_b/results/metrics.json.
+part_b/results/train_log.txt

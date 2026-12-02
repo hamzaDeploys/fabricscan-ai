@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part B · Simple RNN vs LSTM Review Sentiment · FabricScan AI</title>
+    <meta
+      name="description"
+      content="Project Part B: a Simple RNN and an LSTM trained on the same 22,636 clothing reviews classify text as Positive, Neutral or Negative. Compare both models live in your browser."
+    />
+    <meta name="keywords" content="RNN, LSTM, sentiment analysis, text classification, recurrent neural network, deep learning, ONNX" />
+    <meta name="theme-color" content="#080b14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Part B · Simple RNN vs LSTM Review Sentiment" />
+    <meta property="og:description" content="Two recurrent networks read the same clothing reviews. Which one understands sentiment better?" />
+    <meta property="og:image" content="https://fabricscan-ai.vercel.app/og-image.png" />
+    <meta property="og:url" content="https://fabricscan-ai.vercel.app/part-b/" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script>
+      try {
+        var dark = localStorage.getItem("fabricscan-theme") !== "light";
+        document.documentElement.classList.toggle("dark", dark);
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Part B runs two neural networks in your browser and needs JavaScript enabled.</noscript>
+    <script type="module" src="/src/partb/main.tsx"></script>
+  </body>
+</html>

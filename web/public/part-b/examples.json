@@ -1,0 +1,192 @@
+[
+  {
+    "id": 18720,
+    "rating": 2,
+    "label": "negative",
+    "text": "Unflattering. I purchased the blue with white dots. the shape was awful, but looked like a sack - returned",
+    "why": "both models agree: negative",
+    "probs": {
+      "rnn": [
+        0.7818,
+        0.2111,
+        0.0071
+      ],
+      "lstm": [
+        0.9268,
+        0.069,
+        0.0041
+      ]
+    }
+  },
+  {
+    "id": 5276,
+    "rating": 2,
+    "label": "negative",
+    "text": "Wanted to love this.... I saw this on a mannequin in the store and so wanted it to work but was just too oversized and bulky. very good quality and material.",
+    "why": "both models agree: negative",
+    "probs": {
+      "rnn": [
+        0.829,
+        0.1571,
+        0.014
+      ],
+      "lstm": [
+        0.8527,
+        0.1375,
+        0.0098
+      ]
+    }
+  },
+  {
+    "id": 7570,
+    "rating": 3,
+    "label": "neutral",
+    "text": "Sweet design, but too short to wear around. I liked the quality of the top and the design. but when i got a top that fit well across the chest, it was shorter than i usually like my tops, so i will be returning it.",
+    "why": "both models agree: neutral",
+    "probs": {
+      "rnn": [
+        0.1986,
+        0.7485,
+        0.0529
+      ],
+      "lstm": [
+        0.1918,
+        0.7069,
+        0.1012
+      ]
+    }
+  },
+  {
+    "id": 5075,
+    "rating": 3,
+    "label": "neutral",
+    "text": "Precious design. The dress is precious and looks good on all body types. however, the bust is extremely tight. i had to go up a dress size just to fit in the chest area.",
+    "why": "both models agree: neutral",
+    "probs": {
+      "rnn": [
+        0.1899,
+        0.7305,
+        0.0796
+      ],
+      "lstm": [
+        0.1823,
+        0.7244,
+        0.0933
+      ]
+    }
+  },
+  {
+    "id": 7428,
+    "rating": 5,
+    "label": "positive",
+    "text": "So flattering!. This dress fits and flatters a curvy silhouette. size medium length is perfect for my 5'7\" frame. utterly comfortable and so many compliments!",
+    "why": "both models agree: positive",
+    "probs": {
+      "rnn": [
+        0.0011,
+        0.0071,
+        0.9918
+      ],
+      "lstm": [
+        0.0002,
+        0.0034,
+        0.9964
+      ]
+    }
+  },
+  {
+    "id": 22403,
+    "rating": 5,
+    "label": "positive",
+    "text": "Great tunic or dress. This is a great winter addition to any wardrobe. warm but not hot. looks great with tights as a dress or with leggings. so many compliments.",
+    "why": "both models agree: positive",
+    "probs": {
+      "rnn": [
+        0.0014,
+        0.0102,
+        0.9884
+      ],
+      "lstm": [
+        0.0002,
+        0.0038,
+        0.996
+      ]
+    }
+  },
+  {
+    "id": 2793,
+    "rating": 2,
+    "label": "negative",
+    "text": "Not what it seems. So you're thinking this is a red and black skirt right? nope. it's an obnoxious cherry red netting with cranberry crushed velvet insets overlaid on bright red actual spandex. spandex that shows every wrinkle and panty line. it's really god awful.",
+    "why": "only the LSTM is right",
+    "probs": {
+      "rnn": [
+        0.1023,
+        0.2963,
+        0.6014
+      ],
+      "lstm": [
+        0.9372,
+        0.0584,
+        0.0045
+      ]
+    }
+  },
+  {
+    "id": 20011,
+    "rating": 3,
+    "label": "neutral",
+    "text": "Baggy. I loved the lines in this jacket, but ended up returning it because they didn't show up how i expected. the jacket had a surprisingly baggy fit (s on my usual s/4/6) and wasn't quite what i was looking for.",
+    "why": "only the LSTM is right",
+    "probs": {
+      "rnn": [
+        0.2673,
+        0.3491,
+        0.3836
+      ],
+      "lstm": [
+        0.1052,
+        0.7409,
+        0.1539
+      ]
+    }
+  },
+  {
+    "id": 21760,
+    "rating": 5,
+    "label": "positive",
+    "text": "Great little slip or even summer dress. Great quality, flattering cut- could even be used as a little day dress for warm weather! love the detail of the buttons on the back and the delicacy of the straps.",
+    "why": "only the LSTM is right",
+    "probs": {
+      "rnn": [
+        0.1348,
+        0.4872,
+        0.3781
+      ],
+      "lstm": [
+        0.0159,
+        0.1356,
+        0.8485
+      ]
+    }
+  },
+  {
+    "id": 18792,
+    "rating": 5,
+    "label": "positive",
+    "text": "Never too old. Lovely dress! i&amp;amp;#39;m wearing it with a blue denim jacket and brown suede boots. it is most certainly purple - a little more so than the picture. still love it.",
+    "why": "only the Simple RNN is right",
+    "probs": {
+      "rnn": [
+        0.0119,
+        0.0466,
+        0.9415
+      ],
+      "lstm": [
+        0.2639,
+        0.4909,
+        0.2452
+      ]
+    }
+  }
+]
